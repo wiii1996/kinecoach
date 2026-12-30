@@ -1,0 +1,1206 @@
+{
+  "meta": {
+    "movementId": "overhead",
+    "title": "KineCoach｜舉手過頭肩痛 3D 評估",
+    "subtitle": "Overhead Shoulder Flexion (0°–180°) · Case #1A 疼痛弧 × Case #1B 末端前傾受限",
+    "version": "2.0.0",
+    "disclaimer": "⚠️ 非醫療診斷聲明：本工具僅供體適能教練與動作教學作動作篩查（Movement Screening）及肌動學視覺解說，不能取代醫生或物理治療師之臨床診斷與治療。如出現任何紅旗警號或劇痛，請立即停止測試並轉介專業醫療人員。",
+    "referenceSource": "參考：健人蓋伊 × 啾c物理治療師《越練越緊繃？手舉高就肩膀痛！》及臨床肩胛胸廓動力學原則",
+    "defaultPresetId": "case_1a",
+    "baselinePresetId": "normal",
+    "faultPresetId": "case_1b",
+    "baselineHighlights": [
+      "gh_joint",
+      "st_joint",
+      "serratus_anterior",
+      "lower_trapezius"
+    ],
+    "sliderMin": 0,
+    "sliderMax": 180,
+    "sliderStep": 1,
+    "sliderUnit": "°",
+    "sliderLabelZh": "過頭屈曲角度",
+    "sliderLabelEn": "Overhead Flexion 0°–180°",
+    "sliderTicks": [
+      { "value": 0, "label": "0°" },
+      { "value": 60, "label": "60°" },
+      { "value": 90, "label": "90°" },
+      { "value": 120, "label": "120°" },
+      { "value": 150, "label": "150°" },
+      { "value": 180, "label": "180°" }
+    ],
+    "sliderBands": [
+      {
+        "from": 0,
+        "to": 60,
+        "labelZh": "0°–60° 起步穩定區",
+        "badgeZh": "起步穩定區",
+        "tone": "safe"
+      },
+      {
+        "from": 60,
+        "to": 120,
+        "labelZh": "60°–120° 疼痛弧（肩峰下夾擠高發）",
+        "badgeZh": "疼痛弧 60°–120°",
+        "tone": "painful"
+      },
+      {
+        "from": 120,
+        "to": 150,
+        "labelZh": "120°–150° 過渡上旋區",
+        "badgeZh": "過渡上旋區",
+        "tone": "safe"
+      },
+      {
+        "from": 150,
+        "to": 180,
+        "labelZh": "150°–180° 末端前傾受限區",
+        "badgeZh": "末端區 150°–180°",
+        "tone": "endrange"
+      }
+    ]
+  },
+  "redFlags": {
+    "headlineZh": "安全紅旗篩查（必須先排除）",
+    "instructionZh": "開始測試前，先問清楚學員有無以下任何一項高風險警號；只要中一項，即刻停做評估同訓練，直接轉介。",
+    "items": [
+      {
+        "id": "night_pain",
+        "labelZh": "夜間痛醒／側睡壓到即痛醒",
+        "detailZh": "靜止休息或半夜瞓覺都抽痛、痛醒，常見於急性發炎、鈣化性肌腱炎或較嚴重滑囊／肌腱病變。"
+      },
+      {
+        "id": "numbness_tingling",
+        "labelZh": "手臂麻痺、針刺感或放射痛",
+        "detailZh": "痛楚或麻痺延伸至前臂／手指，可能涉及頸椎神經根受壓或胸廓出口神經血管夾擠。"
+      },
+      {
+        "id": "acute_trauma",
+        "labelZh": "急性外傷／拉傷時聽到「啪」一聲",
+        "detailZh": "近期跌倒撞擊、大重量失手或伴隨腫脹瘀青，需先排除骨折、脫位或急性肌腱撕裂。"
+      },
+      {
+        "id": "marked_weakness",
+        "labelZh": "明顯無力／手臂完全抬唔起（Drop Arm）",
+        "detailZh": "唔係因為痛先唔敢發力，而係真係冇力托起手臂或放低時突然跌落，需排查旋轉肌袖全層撕裂或神經損傷。"
+      }
+    ],
+    "referralGuidance": {
+      "titleZh": "觸發安全紅旗｜建議立即轉介物理治療師或醫生",
+      "summaryZh": "學員出現高風險神經、結構或急性發炎警號，教練現場唔適合再做過頭負重、強行拉伸或徒手按壓。",
+      "actionsZh": [
+        "立即停止過頭舉手及推舉類動作測試。",
+        "記錄痛點位置、出現時間及誘發動作（可複製以下紀錄交俾治療師參考）。",
+        "建議學員先預約物理治療師作徒手評估，或骨科／運動醫學醫生檢查（如超聲波檢查）。"
+      ],
+      "clientScriptZh": "「你呢個情況出現咗需要小心嘅警號（例如夜間痛醒／麻痺／明顯無力），為咗安全起見我哋今日唔夾硬試舉手住，建議先搵物理治療師或醫生檢查清楚根源，安全先再配合訓練。」"
+    }
+  },
+  "layers": [
+    {
+      "id": "prime_movers",
+      "nameZh": "主動發力肌",
+      "nameEn": "Prime Movers",
+      "color": "#ff2d55",
+      "emissive": "#8a0f2e",
+      "descriptionZh": "負責產生舉手向上嘅主要動力同向上旋轉力偶"
+    },
+    {
+      "id": "stabilizers",
+      "nameZh": "穩定與協同肌",
+      "nameEn": "Stabilizers",
+      "color": "#00c2ff",
+      "emissive": "#00557a",
+      "descriptionZh": "鎖定肱骨頭喺關節窩中心，同時拉動肩胛骨上旋＋後傾"
+    },
+    {
+      "id": "tight_restricting",
+      "nameZh": "易緊繃限制肌",
+      "nameEn": "Tight / Restricting",
+      "color": "#ff7b00",
+      "emissive": "#7c3200",
+      "descriptionZh": "過緊時會拉住肱骨或肩胛骨，令手舉唔直、向前傾或被迫聳肩"
+    },
+    {
+      "id": "joints_tendons",
+      "nameZh": "關鍵關節・肌腱・韌帶",
+      "nameEn": "Joints / Tendons / Ligaments",
+      "color": "#f4ebd9",
+      "emissive": "#6b5d47",
+      "descriptionZh": "提供骨骼滑動軌道同空間；最常受夾擠、拉扯或出現關節囊僵硬"
+    }
+  ],
+  "structures": [
+    {
+      "id": "anterior_deltoid",
+      "nameZh": "前三角肌",
+      "nameEn": "Anterior Deltoid",
+      "layer": "prime_movers",
+      "meshGroup": "anterior_deltoid",
+      "relevantAngles": [0, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "主要肩屈曲主動肌，從 0° 起步一路將肱骨向前上方舉起，配合旋轉肌袖維持力偶平衡。",
+      "compensationZh": "當旋轉肌袖無力壓低肱骨頭時，前三角肌猛力向上拉扯會把肱骨頭扯向上方，直接頂窄肩峰下空間；亦常見於前側關節受限時硬撐舉手導致疲勞痠痛。",
+      "painSiteZh": "肩關節前側、三角肌前束上方，常被誤認為前肩拉傷。",
+      "clientScriptZh": "「前三角肌負責幫你抬起隻手，但如果入面深層穩定肌唔夠力、或者背後太緊頂住，佢每次出力都會順便將骨頭扯高頂住個頂。」"
+    },
+    {
+      "id": "middle_deltoid",
+      "nameZh": "中三角肌",
+      "nameEn": "Middle Deltoid",
+      "layer": "prime_movers",
+      "meshGroup": "middle_deltoid",
+      "relevantAngles": [15, 130],
+      "caseTags": ["case_1a"],
+      "roleZh": "肩外展及肩胛平面舉手嘅核心動力肌，喺 15°–120° 之間產生最大向上抬舉力矩。",
+      "compensationZh": "若棘上肌與其餘旋轉肌袖未能同步向內下方壓實肱骨頭，中三角肌發力會令大結節喺 60°–120° 撞向肩峰下緣，引致典型疼痛弧刺痛。",
+      "painSiteZh": "肩外側三角肌中段表面，舉手到水平位置時最明顯。",
+      "clientScriptZh": "「中三角肌好比起重機嘅鋼索，向上扯得好猛；但一定要入面啲小肌肉喺底下拉住個波，唔係一舉到平膊位就會夾痛。」"
+    },
+    {
+      "id": "upper_trapezius",
+      "nameZh": "上斜方肌（向上旋轉力偶）",
+      "nameEn": "Upper Trapezius — Upward Rotation Couple",
+      "layer": "prime_movers",
+      "meshGroup": "upper_trapezius",
+      "relevantAngles": [30, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "正常情況下與前鋸肌、下斜方肌組成「肩胛向上旋轉力偶」，協助托高肩鎖關節外側並帶動肩胛上旋。",
+      "compensationZh": "當前鋸肌同下斜方肌反應慢，上斜方肌會搶先發力變成純「聳肩」代償；雖然暫時借到空間，但肩胛後傾唔足，頸肩愈練愈硬，160° 之後依然卡住。",
+      "painSiteZh": "頸側連接膊頭最高點，經常覺得長期緊繃痠硬、按完好快又緊返。",
+      "clientScriptZh": "「上斜方肌本身係好幫手，但如果底下前鋸肌同下斜方肌偷懶，佢就會獨力頂哂全部重量，搞到你一舉手就聳肩、條頸愈嚟愈緊。」"
+    },
+    {
+      "id": "serratus_anterior",
+      "nameZh": "前鋸肌",
+      "nameEn": "Serratus Anterior",
+      "layer": "stabilizers",
+      "meshGroup": "serratus_anterior",
+      "relevantAngles": [30, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "貼緊肋骨外側面，係唯一能同時拉動肩胛骨「上旋＋貼實肋骨＋後傾」嘅核心穩定肌，係舉過 120° 去到 180° 嘅靈魂角色。",
+      "compensationZh": "前鋸肌未啟動或無力時，肩胛骨內側緣會翹起（翼狀肩胛），上旋同後傾角度唔夠；就算你放鬆哂胸肌，主動舉手一樣向前傾、末端微卡。",
+      "painSiteZh": "前鋸肌本身少痛，但失能會直接誘發肩前/外側夾擠痛或肩胛內側緣痠軟。",
+      "clientScriptZh": "「前鋸肌就好似貼住肋骨嘅導軌，負責將肩胛骨托住轉上去；淨係拉鬆前面唔夠，呢組肌無力嘅話隻手一樣唔會自動去到貼耳垂直。」"
+    },
+    {
+      "id": "lower_trapezius",
+      "nameZh": "下斜方肌",
+      "nameEn": "Lower Trapezius",
+      "layer": "stabilizers",
+      "meshGroup": "lower_trapezius",
+      "relevantAngles": [60, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "喺 60° 以上同前鋸肌協力向下拉肩胛內側並完成最後 150°–180° 嘅「肩胛後傾」，確保過頭末端唔會向前拗或頂住上肩。",
+      "compensationZh": "下斜方肌太弱會令上斜方肌過度接管，出現早聳肩；喺高舉 150°–180° 末端無法將肩胛骨壓返落去後傾，導致手臂停喺偏前位且有卡住感。",
+      "painSiteZh": "中下背肩胛骨下方微弱無力感，反而頸肩上方代償發緊。",
+      "clientScriptZh": "「下斜方肌負責喺舉高最後嗰段幫膊頭『收返後、壓低啲』，令隻手輕鬆貼近耳仔；佢唔發力，你隻手就會一直跌喺前面。」"
+    },
+    {
+      "id": "supraspinatus",
+      "nameZh": "棘上肌",
+      "nameEn": "Supraspinatus",
+      "layer": "stabilizers",
+      "meshGroup": "supraspinatus",
+      "relevantAngles": [0, 120],
+      "caseTags": ["case_1a"],
+      "roleZh": "負責 0°–30° 起步穩定，並把肱骨頭向內收緊貼關節窩，抗衡三角肌向上扯嘅剪力。",
+      "compensationZh": "當肩胛無足夠上旋或胸小肌拉扯肩胛前傾，棘上肌肌腱喺 60°–120° 穿過肩峰下隧道時極易被夾到摩擦，產生發炎與無力循環。",
+      "painSiteZh": "肩峰外側深處至三角肌上方，舉手平舉或落手經過 90° 最刺痛。",
+      "clientScriptZh": "「棘上肌喺骨罅入面行過，佢負責起步時咬實個波；只要上蓋唔讓路，佢條筋舉到一半就會被骨頭夾親痛。」"
+    },
+    {
+      "id": "infraspinatus_teres_minor",
+      "nameZh": "棘下肌／小圓肌（外轉肌群）",
+      "nameEn": "Infraspinatus & Teres Minor",
+      "layer": "stabilizers",
+      "meshGroup": "infraspinatus_teres_minor",
+      "relevantAngles": [60, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "負責手臂外轉，令肱骨大結節喺舉過 90° 時轉向後方避開肩峰，同時把肱骨頭拉向後下方保持關節中心。",
+      "compensationZh": "呢兩組肌肉往往出現「又緊又無力」現象：過緊時會同後側關節囊一齊頂住肱骨頭向後滑，引致末端前移微卡；無力時就外轉不足，大結節直撞肩峰。",
+      "painSiteZh": "肩後側深處、腋下後方偏上，水平橫掃胸前或高舉末端會覺得緊或微卡。",
+      "clientScriptZh": "「後面呢兩組外轉小肌肉好似轉向舵，幫手臂轉開少少先順利過頭；如果後面繃得太實，隻手高舉到尾段就會卡喺前面過唔去。」"
+    },
+    {
+      "id": "subscapularis",
+      "nameZh": "肩胛下肌",
+      "nameEn": "Subscapularis",
+      "layer": "stabilizers",
+      "meshGroup": "subscapularis",
+      "relevantAngles": [45, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "旋轉肌袖前方核心，與後方棘下肌／小圓肌形成前後夾鉗，壓低並鎖穩肱骨頭唔向前頂出。",
+      "compensationZh": "肩胛下肌協調不足或代償性繃緊時，肱骨頭容易向前上方滑動頂向肩前側（尤其配合胸肌或後囊緊繃），舉手或過頭推舉會感到肩前深處頂痛。",
+      "painSiteZh": "肩關節前側深處或腋窩前方深層壓痛。",
+      "clientScriptZh": "「肩胛下肌喺肩胛骨前面拉實個關節波，唔俾佢向前滑走；佢一唔協調，推舉時膊頭前面就會覺得頂住唔舒服。」"
+    },
+    {
+      "id": "pectoralis_minor",
+      "nameZh": "胸小肌",
+      "nameEn": "Pectoralis Minor",
+      "layer": "tight_restricting",
+      "meshGroup": "pectoralis_minor",
+      "relevantAngles": [60, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "連接第 3–5 條肋骨至肩胛骨喙突，原本協助穩定肩胛前伸及下抑。",
+      "compensationZh": "久坐圓肩或練胸後唔伸展，胸小肌會將肩胛骨拉成「前傾＋下旋」姿勢，直接壓低肩峰上蓋，令 60°–120° 疼痛弧大增，亦限制最後肩胛後傾角度。",
+      "painSiteZh": "鎖骨外側下方、前胸近膊頭凹位壓痛，或誘發肩頂痛。",
+      "clientScriptZh": "「胸小肌就好似一條橡筋喺前面將肩胛骨拉向前垂低；佢太緊個蓋就會一直冚住，隻手一舉高就撞上蓋。」"
+    },
+    {
+      "id": "pectoralis_major",
+      "nameZh": "胸大肌",
+      "nameEn": "Pectoralis Major",
+      "layer": "tight_restricting",
+      "meshGroup": "pectoralis_major",
+      "relevantAngles": [90, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "主要水平內收及肩內旋肌，鎖骨束參與 0°–90° 前舉，胸肋束則喺高位產生向下伸展拉力。",
+      "compensationZh": "胸大肌（特別係胸肋束）過緊時，舉手過 120° 會從前下方拉住肱骨，同時將上臂扯入內旋圓肩，阻礙手臂貼耳。",
+      "painSiteZh": "前胸外側近腋前線拉緊感，高舉過頭時前胸連帶上臂繃緊。",
+      "clientScriptZh": "「胸大肌太緊會喺前面兜住隻手臂，高舉時拉住上臂轉向內旋，令你舉唔開亦唔易貼耳。」"
+    },
+    {
+      "id": "latissimus_dorsi",
+      "nameZh": "背闊肌",
+      "nameEn": "Latissimus Dorsi",
+      "layer": "tight_restricting",
+      "meshGroup": "latissimus_dorsi",
+      "relevantAngles": [120, 180],
+      "caseTags": ["case_1b"],
+      "roleZh": "身體面積最大嘅拉背肌群，負責肩伸展、內收與內旋，直接連接骨盆／胸腰筋膜到肱骨前方結節間溝。",
+      "compensationZh": "【Case #1B 頭號兇手】好多人以為放鬆胸肌就夠，但背闊肌一緊，過 130° 就會死命將手臂扯向前傾同內旋！如果硬要舉直 180°，腰椎就被迫拗起、肋骨彈出代償。",
+      "painSiteZh": "腋下後方側背一路延伸至下背緊扯感，常伴隨舉手時條腰自然拗起。",
+      "clientScriptZh": "「好多人鬆完胸肌隻手都仲係偏向前，通常就係背闊肌喺背後拉實咗——佢由下背一路勾住你條手臂，一舉高過頭就將手臂拉返前，唔拗腰就舉唔直。」"
+    },
+    {
+      "id": "teres_major",
+      "nameZh": "大圓肌",
+      "nameEn": "Teres Major",
+      "layer": "tight_restricting",
+      "meshGroup": "teres_major",
+      "relevantAngles": [120, 180],
+      "caseTags": ["case_1b"],
+      "roleZh": "人稱「小背闊肌」，連接肩胛骨下角去到肱骨前方，係強力的肩伸展、內收與內旋肌。",
+      "compensationZh": "【Case #1B 隱形深層元兇】大圓肌過緊唔單止喺 140°–180° 拉住肱骨唔俾向上貼耳，仲會反過來將肩胛骨下角拉向前外側過度溜走，或令肩胛上旋唔協調，係鬆完胸肌仍然末端微卡嘅關鍵盲點。",
+      "painSiteZh": "腋窩後壁（肩胛骨外側緣偏下）酸緊、按落去好痠脹，舉到 150° 以上感覺腋下後面「吊住」。",
+      "clientScriptZh": "「大圓肌係背闊肌嘅好拍檔，就匿喺腋下後面；好少人會特別鬆佢，但佢一緊就會好似條短鋼線咁，臨舉到頂最後 20° 先拉住隻手臂唔俾再貼耳。」"
+    },
+    {
+      "id": "levator_scapulae",
+      "nameZh": "提肩胛肌／過度代償上斜方肌",
+      "nameEn": "Levator Scapulae / Overactive Upper Trap",
+      "layer": "tight_restricting",
+      "meshGroup": "levator_scapulae",
+      "relevantAngles": [45, 165],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "連接頸椎 C1–C4 橫突至肩胛骨上角，負責單純向上提拉（聳肩）與肩胛「下旋」。",
+      "compensationZh": "提肩胛肌緊繃或過度代償上斜方肌，會與前鋸肌、下斜方肌對抗，直接把肩胛骨鎖死喺「聳高＋下旋」位置，不但誘發 60°–120° 夾擠，仲會令 160° 末端舉唔上去。",
+      "painSiteZh": "頸側深處落到肩胛骨內上角「一點痛」，經常覺得條頸梗住。",
+      "clientScriptZh": "「呢條肌肉只識得幫你『聳肩』，方向同舉手需要嘅轉動剛剛好相反；佢成日搶工做，會令你膊頭愈舉愈高、頸側愈嚟愈痛。」"
+    },
+    {
+      "id": "gh_joint",
+      "nameZh": "盂肱關節",
+      "nameEn": "Glenohumeral Joint, GH",
+      "layer": "joints_tendons",
+      "meshGroup": "gh_joint",
+      "relevantAngles": [0, 180],
+      "caseTags": ["case_1a", "case_1b", "normal"],
+      "roleZh": "典型球窩關節，正常舉手 0°–180° 入面貢獻約 120°（約佔 2/3 幅度），需要邊轉動邊做精細滾動與向後下微滑。",
+      "compensationZh": "一旦關節周圍肌力失衡或後側關節囊偏緊，肱骨頭無法順暢留喺關節窩中心，容易向前上方頂出，引起前肩卡痛或高舉末端受阻。",
+      "painSiteZh": "肩關節深處，較難用一隻手指點出，常描述為「關節入面卡住」。",
+      "clientScriptZh": "「呢度就係波同碗嘅關節主軸，舉高隻手有三分二幅度靠佢轉；個波一定要喺碗中心轉得順，先唔會頂親前面或上面。」"
+    },
+    {
+      "id": "st_joint",
+      "nameZh": "肩胛胸壁關節",
+      "nameEn": "Scapulothoracic Articulation, ST",
+      "layer": "joints_tendons",
+      "meshGroup": "st_joint",
+      "relevantAngles": [30, 180],
+      "caseTags": ["case_1a", "case_1b", "normal"],
+      "roleZh": "肩胛骨喺肋骨背面滑動嘅功能性關節，負責貢獻約 60° 上旋（與 GH 維持約 1:2 節律）以及最後 20° 後傾，為上臂開路。",
+      "compensationZh": "如果胸廓圓背、前鋸肌／下斜方無力或胸小肌緊，ST 關節滑唔郁，就會由 GH 關節硬食過多角度，導致夾擠或舉到 160° 冇辦法再上去。",
+      "painSiteZh": "肩胛骨底層滑動時有卡頓、彈響，或周邊肌群易疲勞。",
+      "clientScriptZh": "「肩胛骨唔係釘死喺背脊，佢要似衝浪板咁貼住肋骨向上轉同向後挨，後面轉足 60°，你前面隻手先舉到 180°。」"
+    },
+    {
+      "id": "thoracic_spine",
+      "nameZh": "胸椎（T1–T12 伸展度）",
+      "nameEn": "Thoracic Spine",
+      "layer": "joints_tendons",
+      "meshGroup": "thoracic_spine",
+      "relevantAngles": [130, 180],
+      "caseTags": ["case_1b", "normal"],
+      "roleZh": "正常舉手過頭最後 130°–180° 需要約 10°–15° 胸椎自然微伸展，先可以俾肩胛骨貼實並向後傾。",
+      "compensationZh": "【Case #1B 核心關鍵】胸椎長期偏圓（寒背僵硬）會令成個肋骨底盤向前傾；底盤傾咗，肩胛骨就俾佢鎖死喺前傾位，無論你鬆幾多次胸肌，隻手去到 155°–165° 就一定偏向前方上唔到垂直。",
+      "painSiteZh": "中上背兩邊肩胛骨之間緊硬無彈性，舉手去到高點時唔知覺要用腰代償向後拗。",
+      "clientScriptZh": "「胸椎就好似起樓個地基，如果上背寒背偏圓，肩胛骨就貼唔返後，隻手點舉都會偏喺前面，最後嗰段就會卡住。」"
+    },
+    {
+      "id": "ac_joint",
+      "nameZh": "肩峰鎖骨關節",
+      "nameEn": "Acromioclavicular Joint, AC",
+      "layer": "joints_tendons",
+      "meshGroup": "ac_joint",
+      "relevantAngles": [90, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "鎖骨末端與肩峰相接，於舉手 90°–180° 期間提供微小旋轉緩衝，協助肩胛骨完成最終後傾與上旋。",
+      "compensationZh": "若胸鎖／肩鎖關節活動度僵硬或曾舊患受壓，舉過 150° 高點或手臂橫掃過胸前時會出現局部頂痛或末端卡鎖。",
+      "painSiteZh": "膊頭最頂端鎖骨尾骨粒突出處（通常一隻手指可以點得出嘅痛點）。",
+      "clientScriptZh": "「膊頭最頂呢粒小關節係鎖骨同肩胛骨嘅接駁位，高舉最後一段要靠佢微調讓位，僵硬時舉到頂或者手橫過心口會特別頂住。」"
+    },
+    {
+      "id": "subacromial_space",
+      "nameZh": "肩峰下空間／棘上肌腱",
+      "nameEn": "Subacromial Space & Supraspinatus Tendon",
+      "layer": "joints_tendons",
+      "meshGroup": "subacromial_space",
+      "relevantAngles": [60, 120],
+      "caseTags": ["case_1a"],
+      "roleZh": "肩峰骨蓋與肱骨頭之間嘅滑動隧道，內藏棘上肌腱及肩峰下滑囊；舉手 60°–120° 期間空間天然最窄。",
+      "compensationZh": "【Case #1A 核心痛區】當上蓋無轉走（前鋸／下斜方慢、胸小肌緊）又或者底下波心頂高（旋轉肌袖唔夠力壓低），空間一收窄就會夾親入面肌腱同滑囊，形成 60°–120° 疼痛弧。",
+      "painSiteZh": "肩外側頂端至三角肌上段深層刺痛或卡痛，過咗 120° 後反而有時無咁痛。",
+      "clientScriptZh": "「呢度係骨蓋同關節波之間條安全隧道，舉到 60 至 120 度時本身最窄；只要上蓋唔開路或者個波浮高少少，就會夾親中間條筋。」"
+    },
+    {
+      "id": "biceps_long_head",
+      "nameZh": "肱二頭肌長頭腱",
+      "nameEn": "Long Head of Biceps Tendon",
+      "layer": "joints_tendons",
+      "meshGroup": "biceps_long_head",
+      "relevantAngles": [60, 150],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "穿過肱骨前方結節間溝並向上連入關節盂頂部，協助壓低肱骨頭同穩定肩前側。",
+      "compensationZh": "當後側關節囊緊迫使肱骨頭向前推，或胸肌與肩夾擠令肩前空間逼窄，長頭腱就會不斷喺骨溝入面受摩擦拉扯而痛。",
+      "painSiteZh": "肩關節正前方垂直一條線壓痛（二頭肌溝位置），做過頭推舉或彎舉時扯痛。",
+      "clientScriptZh": "「二頭肌長頭條筋會經過膊頭正前方條骨溝；如果後面太緊逼咗個波向前頂，或者成日圓肩推舉，呢條筋就會日日俾骨頭摩擦到痛。」"
+    },
+    {
+      "id": "posterior_capsule",
+      "nameZh": "後側關節囊",
+      "nameEn": "Posterior Capsule",
+      "layer": "joints_tendons",
+      "meshGroup": "posterior_capsule",
+      "relevantAngles": [135, 180],
+      "caseTags": ["case_1a", "case_1b"],
+      "roleZh": "包裹盂肱關節後方嘅韌帶關節囊，正常應保持足夠柔韌度，容許手臂高舉同內轉時肱骨頭順暢向後下滑動。",
+      "compensationZh": "【Case #1B 關鍵限制】後側關節囊過緊好似關節後面塊膠布縮水，一舉高手到 140°–180° 或橫掃過胸前，後面會迫使肱骨頭「向前上方撞（Obligate Translation）」，造成末端微卡同肩前或肩後不適。",
+      "painSiteZh": "舉手末端感覺肩後深處扯住，或者反而頂到肩關節正前方微卡不適。",
+      "clientScriptZh": "「後側關節囊係包住關節後面嘅韌帶袋；如果後面袋口太緊，手臂舉到最高嗰下關節波退唔到去後面，反而會向前擠出嚟卡住。」"
+    }
+  ],
+  "presets": [
+    {
+      "id": "case_1a",
+      "labelZh": "Case #1A｜疼痛弧 60°–120°",
+      "badgeZh": "肩夾擠型",
+      "summaryZh": "手臂舉到 60°–120° 肩峰下空間最窄，常見前鋸肌／下斜方肌反應慢＋旋轉肌袖壓低肱骨頭不足，引起刺痛或卡痛。",
+      "defaultAngle": 90,
+      "forwardDriftDeg": 4,
+      "internalRotationDeg": 12,
+      "thoracicKyphosis": 0.2,
+      "subacromialAlert": true,
+      "highlightStructures": [
+        "subacromial_space",
+        "supraspinatus",
+        "serratus_anterior",
+        "lower_trapezius",
+        "pectoralis_minor",
+        "levator_scapulae"
+      ]
+    },
+    {
+      "id": "case_1b",
+      "labelZh": "Case #1B｜前傾末端卡 ~160°",
+      "badgeZh": "已鬆胸肌仍卡",
+      "summaryZh": "已放鬆胸肌及上斜方後，手臂舉到 ~155°–165° 仍偏向前方且末端微卡；重點排查背闊肌＋大圓肌、胸椎伸展、後側關節囊及前鋸／下斜方穩定控制。",
+      "defaultAngle": 160,
+      "forwardDriftDeg": 20,
+      "internalRotationDeg": 18,
+      "thoracicKyphosis": 0.65,
+      "subacromialAlert": false,
+      "highlightStructures": [
+        "latissimus_dorsi",
+        "teres_major",
+        "thoracic_spine",
+        "posterior_capsule",
+        "infraspinatus_teres_minor",
+        "serratus_anterior",
+        "lower_trapezius"
+      ]
+    },
+    {
+      "id": "normal",
+      "labelZh": "Normal｜理想 180° 過頭",
+      "badgeZh": "正常力線對照",
+      "summaryZh": "胸椎自然微伸展、肩胛骨與肱骨維持約 1:2 向上旋轉＋後傾節律，肩峰下空間順暢打開，手臂垂直貼近耳旁 180°。",
+      "defaultAngle": 180,
+      "forwardDriftDeg": 0,
+      "internalRotationDeg": 0,
+      "thoracicKyphosis": 0,
+      "subacromialAlert": false,
+      "highlightStructures": [
+        "gh_joint",
+        "st_joint",
+        "thoracic_spine",
+        "serratus_anterior",
+        "lower_trapezius",
+        "anterior_deltoid"
+      ]
+    }
+  ],
+  "wizardSteps": [
+    {
+      "id": "step_0",
+      "stepNumber": 0,
+      "titleZh": "Step 0｜安全紅旗篩查",
+      "subtitleZh": "排除必須先轉介醫生或物理治療師的高風險狀況",
+      "coachingCueZh": "逐項口頭向學員確認；若全無以上警號，按「無以上任何警號，安全繼續」進入評估。",
+      "bindsTo": "redFlags",
+      "syncAngle": 0,
+      "highlightStructures": [],
+      "groups": []
+    },
+    {
+      "id": "step_1",
+      "stepNumber": 1,
+      "titleZh": "Step 1｜主動舉手＋疼痛弧＋已放鬆分流",
+      "subtitleZh": "觀察學員站姿主動向前舉手至最高點（拇指朝天）",
+      "coachingCueZh": "請學員雙腳與肩同寬、收緊核心唔准拗腰，慢慢將手臂由 0° 舉到最高，留意幾多度開始痛或停喺邊個位置。",
+      "syncAngle": 90,
+      "highlightStructures": [
+        "subacromial_space",
+        "supraspinatus",
+        "serratus_anterior",
+        "lower_trapezius"
+      ],
+      "groups": [
+        {
+          "id": "angle_zone",
+          "titleZh": "A. 疼痛或卡住出現的角度區間（單選）",
+          "selectionMode": "single",
+          "required": true,
+          "options": [
+            {
+              "id": "zone_0_60",
+              "labelZh": "0°–60° 起步即痛／發力卡",
+              "detailZh": "剛離身舉起就扯痛或無力感明顯，常見於急性發炎或棘上肌／二頭肌長頭負荷過高。",
+              "syncAngle": 45,
+              "highlightStructures": [
+                "supraspinatus",
+                "anterior_deltoid",
+                "biceps_long_head"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "zone_60_120",
+              "labelZh": "60°–120° 疼痛弧夾擠刺痛",
+              "detailZh": "平舉左右最痛，過咗 120° 反而可能減輕（典型 Case #1A 肩峰下夾擠表現）。",
+              "syncAngle": 90,
+              "syncPreset": "case_1a",
+              "highlightStructures": [
+                "subacromial_space",
+                "supraspinatus",
+                "pectoralis_minor",
+                "serratus_anterior"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "zone_150_180_drift",
+              "labelZh": "150°–180° 舉唔到垂直、手臂向前傾＋末端微卡",
+              "detailZh": "側面睇手臂未能貼近耳仔，停喺 ~155°–165° 前方且末端有緊卡感（典型 Case #1B）。",
+              "syncAngle": 160,
+              "syncPreset": "case_1b",
+              "highlightStructures": [
+                "latissimus_dorsi",
+                "teres_major",
+                "thoracic_spine",
+                "posterior_capsule"
+              ],
+              "isClear": false
+            }
+          ]
+        },
+        {
+          "id": "pain_location",
+          "titleZh": "B. 痛點或緊繃感位置（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "loc_anterior",
+              "labelZh": "肩前側／二頭肌溝附近",
+              "detailZh": "前胸肩窩或手臂正前方有頂住／拉扯感。",
+              "highlightStructures": [
+                "biceps_long_head",
+                "anterior_deltoid",
+                "pectoralis_minor",
+                "posterior_capsule"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "loc_lateral",
+              "labelZh": "肩外側／三角肌中段",
+              "detailZh": "膊頭外側偏上刺痛或夾痛。",
+              "highlightStructures": [
+                "subacromial_space",
+                "supraspinatus",
+                "middle_deltoid"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "loc_posterior",
+              "labelZh": "肩後側／腋下後方微卡或拉緊",
+              "detailZh": "腋下後壁或膊頭背後深處有拉扯／卡頓感。",
+              "highlightStructures": [
+                "posterior_capsule",
+                "teres_major",
+                "infraspinatus_teres_minor",
+                "latissimus_dorsi"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "loc_neck_trap",
+              "labelZh": "頸肩交界／上斜方緊繃代償",
+              "detailZh": "一舉手就覺得頸側／上肩扯實發緊。",
+              "highlightStructures": [
+                "levator_scapulae",
+                "upper_trapezius",
+                "lower_trapezius"
+              ],
+              "isClear": false
+            }
+          ]
+        },
+        {
+          "id": "prior_release_branch",
+          "titleZh": "C. 是否已做過胸肌／上斜方放鬆仍未改善？（分流關鍵）",
+          "selectionMode": "single",
+          "required": true,
+          "options": [
+            {
+              "id": "post_pec_release_unresolved",
+              "labelZh": "已放鬆胸肌／肩胛上方（上斜方）仍未完全改善 → 啟用 Case #1B 深層根源排查",
+              "detailZh": "排除表面胸肌／頸肩緊繃後依然末端微卡或前傾，將自動加權背闊／大圓肌、胸椎、後囊及前鋸／下斜方穩定。",
+              "syncAngle": 160,
+              "syncPreset": "case_1b",
+              "highlightStructures": [
+                "latissimus_dorsi",
+                "teres_major",
+                "thoracic_spine",
+                "posterior_capsule",
+                "serratus_anterior",
+                "lower_trapezius"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "no_prior_release",
+              "labelZh": "未做過任何放鬆，由常規結構開始排查",
+              "detailZh": "同時保留表層胸肌、肩胛節律與深層限制因素的常規評估權重。",
+              "highlightStructures": [],
+              "isClear": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_2",
+      "stepNumber": 2,
+      "titleZh": "Step 2｜仰臥屈膝主動 vs 被動舉手測試",
+      "subtitleZh": "鎖定肋骨不拗腰，區分「關節肌肉真受限」定「主動穩定控制不足」",
+      "coachingCueZh": "學員仰臥雙腳屈膝、腰背微貼地鎖實肋骨，先睇佢自己舉手落到幾低；再由教練輕輕託住手肘「被動」幫佢向頭頂放落地面。",
+      "syncAngle": 165,
+      "highlightStructures": [
+        "latissimus_dorsi",
+        "teres_major",
+        "thoracic_spine",
+        "serratus_anterior",
+        "lower_trapezius"
+      ],
+      "groups": [
+        {
+          "id": "supine_diff",
+          "titleZh": "A. 主動 vs 被動核心對比（單選）",
+          "selectionMode": "single",
+          "required": true,
+          "options": [
+            {
+              "id": "supine_passive_restricted",
+              "labelZh": "被動抬手都落唔到地（活動度真受限）",
+              "detailZh": "腰背一貼實地，就算教練幫手推都去唔到貼地水平，代表背闊肌／大圓肌、胸椎或後囊存在實質組織張力或關節限制。",
+              "highlightStructures": [
+                "latissimus_dorsi",
+                "teres_major",
+                "thoracic_spine",
+                "posterior_capsule"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "supine_passive_clear_active_drifts",
+              "labelZh": "被動輕鬆落到地，但主動舉就向前傾／起唔到（穩定控制不足）",
+              "detailZh": "關節柔韌度其實夠用，關鍵係一要自己發力，前鋸肌＋下斜方肌或旋轉肌袖托唔起肩胛與穩定關節波。",
+              "highlightStructures": [
+                "serratus_anterior",
+                "lower_trapezius",
+                "infraspinatus_teres_minor"
+              ],
+              "isClear": false
+            }
+          ]
+        },
+        {
+          "id": "supine_compensations",
+          "titleZh": "B. 仰臥過程代償觀察（可選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "supine_rib_flare_compensation",
+              "labelZh": "一舉過 140° 肋骨明顯彈起拗腰才貼到地（背闊／胸椎代償）",
+              "detailZh": "手一過頭，下胸廓即刻扯高離開地面，顯示背闊肌＋大圓肌太緊或胸椎伸展不足，借腰椎過伸假扮舉到 180°。",
+              "highlightStructures": [
+                "latissimus_dorsi",
+                "thoracic_spine",
+                "teres_major"
+              ],
+              "isClear": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_3",
+      "stepNumber": 3,
+      "titleZh": "Step 3｜胸椎伸展與背闊／大圓肌／胸肌篩查",
+      "subtitleZh": "靠牆貼背舉手測試（Wall Slide ／ 肋骨鎖定貼臂）",
+      "coachingCueZh": "腳跟離牆約半隻腳掌，尾龍骨、中背及後腦盡量輕貼牆身，雙臂沿牆面或肩胛平面慢慢滑上去，睇邊度先拉住或離牆。",
+      "syncAngle": 160,
+      "highlightStructures": [
+        "latissimus_dorsi",
+        "teres_major",
+        "thoracic_spine",
+        "pectoralis_minor",
+        "pectoralis_major"
+      ],
+      "groups": [
+        {
+          "id": "thoracic_lat_pec",
+          "titleZh": "觀察到的緊繃或活動受限徵象（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "wall_slide_rib_flare_or_pull",
+              "labelZh": "背貼牆舉手時腋下後方／側背拉住，或腰部離牆（背闊肌＋大圓肌過緊）",
+              "detailZh": "手臂上過頭位時感到腋後壁及側背扯實，一用力貼牆腰椎即彈開。",
+              "highlightStructures": [
+                "latissimus_dorsi",
+                "teres_major"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "thoracic_stiff_rounded",
+              "labelZh": "中背／胸椎偏圓挺唔直，手一高就帶動頭向前伸（胸椎伸展受限）",
+              "detailZh": "後腦同中背好難同時貼牆，反映胸椎僵硬鎖住肩胛骨後傾空間。",
+              "highlightStructures": [
+                "thoracic_spine",
+                "st_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "pec_anterior_round_shoulder",
+              "labelZh": "肩胛明顯前傾圓肩，前胸鎖骨下方繃緊（胸小肌／胸大肌過緊）",
+              "detailZh": "企喺度手背自然貼唔到牆或前胸扯實，拉住肩胛骨前垂。",
+              "highlightStructures": [
+                "pectoralis_minor",
+                "pectoralis_major"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "step3_clear",
+              "labelZh": "靠牆胸椎挺得直，腋下同前胸都冇明顯拉扯",
+              "detailZh": "胸廓及大肌群伸展活動度表現正常。",
+              "highlightStructures": [],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_4",
+      "stepNumber": 4,
+      "titleZh": "Step 4｜肩胛向上旋轉節律與輔助測試",
+      "subtitleZh": "檢查肩胛骨有無「慢半拍」、早聳肩或內側緣翹起",
+      "coachingCueZh": "從學員背後觀察雙側肩胛骨轉動；再試用雙手輕托住疼痛側肩胛下角，幫佢順住向上向外旋轉＋輕微後傾後再舉一次。",
+      "syncAngle": 110,
+      "highlightStructures": [
+        "serratus_anterior",
+        "lower_trapezius",
+        "levator_scapulae",
+        "upper_trapezius"
+      ],
+      "groups": [
+        {
+          "id": "scapular_rhythm",
+          "titleZh": "肩胛節律與輔助測試結果（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "early_shrug_upper_trap",
+              "labelZh": "未到 90° 就率先聳肩，上斜方肌好硬（上斜方過度代償）",
+              "detailZh": "整個膊頭成塊向上抽高去借位，而非肩胛下角順暢向外上滑動。",
+              "highlightStructures": [
+                "levator_scapulae",
+                "upper_trapezius",
+                "lower_trapezius"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "scapular_assistance_relieves",
+              "labelZh": "教練輕托肩胛下角幫佢上旋＋後傾後，卡痛或前傾即時明顯減輕（前鋸肌＋下斜方無力）",
+              "detailZh": "陽性 Scapular Assistance Test（SAT）直接證明活動度夠，差在穩定肌未幫手轉動肩胛骨。",
+              "highlightStructures": [
+                "serratus_anterior",
+                "lower_trapezius",
+                "st_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "winging_medial_border",
+              "labelZh": "舉手或落手時肩胛骨內側緣翹起／唔貼背（前鋸肌穩定失能）",
+              "detailZh": "特別喺慢慢放低手臂（離心階段）最易見到肩胛內側緣「飛出嚟」。",
+              "highlightStructures": [
+                "serratus_anterior"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "step4_clear",
+              "labelZh": "肩胛骨跟隨手臂流暢上旋貼背，無明顯聳肩",
+              "detailZh": "肩胛胸壁（ST）節律控制正常。",
+              "highlightStructures": [],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_5",
+      "stepNumber": 5,
+      "titleZh": "Step 5｜後側關節囊與內外轉緊繃篩查",
+      "subtitleZh": "水平內收（Cross-Body Adduction）／仰臥內轉與前移檢查",
+      "coachingCueZh": "學員仰臥或站姿將肩胛貼實，幫佢將手水平橫掃過胸前（或外展 90° 輕輕向下內轉），對比左右兩側角度同緊扯位置。",
+      "syncAngle": 155,
+      "highlightStructures": [
+        "posterior_capsule",
+        "infraspinatus_teres_minor",
+        "gh_joint",
+        "biceps_long_head"
+      ],
+      "groups": [
+        {
+          "id": "posterior_capsule_check",
+          "titleZh": "後側關節囊及肱骨頭滑動徵象（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "posterior_tight_cross_body",
+              "labelZh": "手臂橫掃過胸前（水平內收）或仰臥內轉時，肩後側緊到扯住／比對側少 >15°",
+              "detailZh": "明確指向後側關節囊及棘下肌／小圓肌緊繃，會阻礙舉手末端肱骨頭向後滑動。",
+              "highlightStructures": [
+                "posterior_capsule",
+                "infraspinatus_teres_minor"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "anterior_humeral_glide",
+              "labelZh": "舉手或推舉時感覺肱骨頭頂向肩前側、有輕微「卡一下」感（後囊推前效應）",
+              "detailZh": "因後方太緊迫使關節波向前上方擠出，刺激前肩或二頭肌長頭腱。",
+              "highlightStructures": [
+                "posterior_capsule",
+                "gh_joint",
+                "biceps_long_head"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "step5_clear",
+              "labelZh": "兩側內外轉與水平內收對稱，無明顯後側拉緊",
+              "detailZh": "後側關節囊及旋轉肌袖張力平衡。",
+              "highlightStructures": [],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rootCauses": [
+    {
+      "id": "serratus_lower_trap_deficit",
+      "titleZh": "前鋸肌＋下斜方肌主動穩定不足（肩胛上旋／後傾失能）",
+      "caseFit": "Case #1A / #1B",
+      "reasonZh": "前鋸肌與下斜方肌未能喺舉手時拉動肩胛骨緊貼胸廓並完成上旋＋後傾，導致肩峰下空間受壓（60°–120°）或高舉末端（150°–180°）無法托住手臂，單靠伸展放鬆並唔夠。",
+      "highlightStructures": [
+        "serratus_anterior",
+        "lower_trapezius",
+        "st_joint"
+      ],
+      "clientScriptZh": "「你唔係單純筋太緊，而係托住肩胛骨向上轉嗰兩組核心小肌肉（前鋸肌、下斜方肌）未醒；所以淨係按鬆前面，一自己舉手隻手一樣會跌喺前面或夾親。」",
+      "plan": {
+        "release": {
+          "titleZh": "先降上斜方／胸小肌搶工張力",
+          "targetZh": "上斜方肌、提肩胛肌、胸小肌",
+          "cueZh": "先用花生球或網球輕壓鎖骨外側下方及頸肩交界 45 秒，緩慢深呼吸令肩胛落返低，避免一陣啟動時上斜方肌搶哂工。",
+          "dosageZh": "每側 45–60 秒 × 1–2 組（輕度痠脹即可，唔好痛到縮起）"
+        },
+        "activate": {
+          "titleZh": "靠牆前鋸推展上滑 ＋ 俯臥 Y 字下斜方啟動",
+          "targetZh": "前鋸肌、下斜方肌",
+          "cueZh": "前臂貼牆做 Foam Roller Wall Slide：先微推牆面令肩胛外展貼實肋骨（前鋸起動），再保持不聳肩順牆面向上滑；配合俯臥拇指朝天做小幅度 Y-Raise（專注肩胛下角向斜下方沉實）。",
+          "dosageZh": "Wall Slide 10 次 × 3 組（頂點停 2 秒）；Y-Raise 12 次 × 2 組"
+        },
+        "repattern": {
+          "titleZh": "肩胛平面（Scaption 30°）微負重舉手整合",
+          "targetZh": "肩胛胸壁（ST）節律整合",
+          "cueZh": "手持極輕啞鈴或彈力帶，於身體前方約 30° 角舉起至貼耳；過程中諗住「將肩胛骨沿肋骨向外向前滑去包住腋下」，全程鎖實肋骨唔拗腰。",
+          "dosageZh": "每組 8–10 次 × 2–3 組，節奏 3 秒上 / 3 秒落"
+        }
+      }
+    },
+    {
+      "id": "lat_teres_major_tightness",
+      "titleZh": "背闊肌＋大圓肌過緊（限制屈曲並拉扯內旋／前傾）",
+      "caseFit": "Case #1B",
+      "reasonZh": "背闊肌同大圓肌直接勾住肱骨前方並附著喺腋下及胸腰筋膜，過緊時就算鬆完胸肌，過 140° 依然會將手臂拉向前傾及內旋，並逼出拗腰彈肋骨代償。",
+      "highlightStructures": [
+        "latissimus_dorsi",
+        "teres_major"
+      ],
+      "clientScriptZh": "「鬆完胸肌仲係舉唔直，問題多數匿喺腋下後面嘅大圓肌同背闊肌——佢哋喺後面好似橡筋咁扯住條手臂向內向前，唔鬆返開佢，手臂就唔可能輕鬆貼耳。」",
+      "plan": {
+        "release": {
+          "titleZh": "腋下後方大圓肌＋背闊肌滾筒放鬆與祈禱式伸展",
+          "targetZh": "大圓肌、背闊肌",
+          "cueZh": "側臥將泡沫軸放喺腋窩下方偏後肉厚處（避開正腋窩神經），手臂向上伸直拇指朝天，前後微滾並配合慢呼氣；接住跪姿雙手放高凳做 Prayer Stretch，收腹唔塌腰將腋下向下沉。",
+          "dosageZh": "滾筒每側 60 秒；Prayer Stretch 維持 30 秒 × 3 組（深呼氣 5 次）"
+        },
+        "activate": {
+          "titleZh": "仰臥屈膝「鎖肋」外轉過頭控舉",
+          "targetZh": "前鋸肌、棘下肌／小圓肌、核心前側",
+          "cueZh": "仰臥雙腳屈膝貼實腰背，手執一條輕彈力帶輕微拉開（啟動外轉肌），同時呼氣鎖實下肋骨，慢慢將手臂向頭頂舉起至新獲得嘅極限高度。",
+          "dosageZh": "8–10 次 × 3 組（每次於無痛末端停頓 2 秒呼氣）"
+        },
+        "repattern": {
+          "titleZh": "半跪姿單手壺鈴／啞鈴肩胛平面過頭推舉",
+          "targetZh": "無拗腰過頭推舉力線",
+          "cueZh": "採取半跪姿收緊臀部與肋骨，單手於身體前斜 30° 推舉過頭，手肘保持微朝前唔外飄，感受腋下自然伸長而下背保持完全穩定。",
+          "dosageZh": "每側 8 次 × 3 組，輕至中重量控制節奏"
+        }
+      }
+    },
+    {
+      "id": "thoracic_extension_deficit",
+      "titleZh": "胸椎伸展受限（胸椎圓背鎖死肩胛後傾空間）",
+      "caseFit": "Case #1B / #1A",
+      "reasonZh": "胸椎僵硬偏圓會令肩胛骨被動處於前傾底盤，令舉手去到 150°–165° 時失去最後 10°–15° 胸椎協同伸展與肩胛後傾空間，迫使手臂留喺前方或用腰代償。",
+      "highlightStructures": [
+        "thoracic_spine",
+        "st_joint"
+      ],
+      "clientScriptZh": "「胸椎就好似膊頭個底座，底座圓咗向前寒背，上面個肩胛骨就俾佢頂住轉唔到去後面，點舉都會差嗰少少直唔到。」",
+      "plan": {
+        "release": {
+          "titleZh": "泡沫軸胸椎分段伸展 ＋ 側臥開書旋轉",
+          "targetZh": "胸椎 T4–T10 小關節與胸肋筋膜",
+          "cueZh": "將泡沫軸橫放喺肩胛骨下緣至中背，雙手抱頭護頸、鎖實肋骨唔准拗腰，隨呼氣將上背輕輕向後展開；接住做側臥膝蓋壓滾筒開書旋轉。",
+          "dosageZh": "泡沫軸 3 個節段各伸展 5 次呼吸；側臥開書每側 8 次 × 2 組"
+        },
+        "activate": {
+          "titleZh": "胸椎伸展後即時啟動中下斜方肌",
+          "targetZh": "中／下斜方肌、菱形肌（維持伸展姿態）",
+          "cueZh": "四足跪姿或貼牆坐姿先做好上背微挺直，做無負重 W-to-Y 或 Prone T-Raise，學識用中下背肌力鎖住新打開嘅胸椎角度。",
+          "dosageZh": "10–12 次 × 2–3 組，頂峰收縮停 2 秒"
+        },
+        "repattern": {
+          "titleZh": "靠牆天使（Wall Angel）／坐姿過頭滑動整合",
+          "targetZh": "胸椎伸展結合 180° 手臂軌道",
+          "cueZh": "背貼牆腳前踏半步，下背輕貼牆唔好拱開，保持下巴微收、中背挺直，將前臂沿牆身向上推至最高而不失胸椎貼牆感。",
+          "dosageZh": "8–10 次 × 3 組（動作慢且平順）"
+        }
+      }
+    },
+    {
+      "id": "posterior_capsule_tightness",
+      "titleZh": "後側關節囊＋外轉肌群過緊（阻礙肱骨頭後滑、引致前移或末端微卡）",
+      "caseFit": "Case #1B / #1A",
+      "reasonZh": "後側關節囊與棘下肌／小圓肌過緊時，舉手去到高段或水平內收時肱骨頭無法順暢向後下方滑動，反而被逼向前頂出，產生末端微卡或肩前／肩後不適。",
+      "highlightStructures": [
+        "posterior_capsule",
+        "infraspinatus_teres_minor",
+        "gh_joint"
+      ],
+      "clientScriptZh": "「關節後面個袋口同深層外轉肌肉太緊，令隻手舉高到最後時關節波唔夠位向後退，反而向前逼出嚟，所以臨到頂會有一下微微卡住嘅感覺。」",
+      "plan": {
+        "release": {
+          "titleZh": "肩後棘下肌放鬆球 ＋ 改良式卧姿內轉伸展（Sleeper / Cross-Body）",
+          "targetZh": "後側關節囊、棘下肌、小圓肌",
+          "cueZh": "先用網球靠牆按壓肩胛骨背面上半部外緣（棘下肌痛點）45 秒；之後做 Cross-Body Stretch（先用另一隻手或靠牆固定肩胛骨唔好跟住向前走，先至拉手臂橫過胸前）或微仰臥版 Sleeper Stretch，切忌夾痛肩前側。",
+          "dosageZh": "按壓 45 秒；溫和伸展 30 秒 × 3 組（感到肩後溫和拉扯即停，肩前有刺痛即減角度）"
+        },
+        "activate": {
+          "titleZh": "90/90 支撐式外轉等長及離心控制",
+          "targetZh": "棘下肌、小圓肌、肩胛下肌",
+          "cueZh": "手肘放喺高於肩線少少嘅軟墊或斜角支撐面，用極輕彈力帶練習「保持肱骨頭留喺關節窩中間」嘅慢速外轉與回落控制。",
+          "dosageZh": "10 次 × 3 組（3 秒慢放回內轉）"
+        },
+        "repattern": {
+          "titleZh": "仰臥或站姿導引壺鈴底朝上（Bottoms-Up）過頭穩壓",
+          "targetZh": "盂肱關節置中能力（Centration）",
+          "cueZh": "用輕壺鈴倒立握持（或單手舉輕啞鈴）於肩胛平面慢慢向上推，手腕同前臂垂直穩定唔前後晃動，訓練旋轉肌袖自動把關節波扣實喺中心。",
+          "dosageZh": "每側 6–8 次 × 2–3 組"
+        }
+      }
+    },
+    {
+      "id": "pec_minor_major_tightness",
+      "titleZh": "胸小肌／胸大肌過緊＋肩胛前傾（壓窄肩峰下空間）",
+      "caseFit": "Case #1A",
+      "reasonZh": "胸小肌同胸大肌過緊將肩胛骨拉向前垂低並把上臂捲入內旋，導致舉手過 60°–120° 時肩峰上蓋壓住肌腱隧道，過頭末段亦拉扯限制。",
+      "highlightStructures": [
+        "pectoralis_minor",
+        "pectoralis_major",
+        "subacromial_space"
+      ],
+      "clientScriptZh": "「前胸肌肉太緊會一路將膊頭拉向前同垂低，個肩峰上蓋冚咗落嚟，手臂一舉到水平位自然容易撞親痛。」",
+      "plan": {
+        "release": {
+          "titleZh": "鎖骨下胸小肌按壓 ＋ 門框分角胸肌伸展",
+          "targetZh": "胸小肌、胸大肌鎖骨及胸肋束",
+          "cueZh": "用網球或按摩球壓喺鎖骨外端下方凹位（胸小肌起點）輕微畫圈放鬆；再以手肘高於肩頭約 120° 輕貼門框，胸口微向前壓而不聳肩、不拗腰。",
+          "dosageZh": "球按壓每側 45–60 秒；門框伸展 30 秒 × 3 組"
+        },
+        "activate": {
+          "titleZh": "彈力帶面拉（Face Pull）＋ 背後外轉",
+          "targetZh": "中下斜方肌、菱形肌、外轉肌群",
+          "cueZh": "手執彈力帶向額頭／鼻樑高度拉近，末端同時做外轉（手背指向後方，手肘略低於肩唔聳肩），將被前胸拉走嘅肩胛復位。",
+          "dosageZh": "12–15 次 × 3 組（末端停 1 秒）"
+        },
+        "repattern": {
+          "titleZh": "調整推舉至肩胛平面＋修正臥推／伏地挺身手肘角度",
+          "targetZh": "肩前減壓動作模式",
+          "cueZh": "所有推類動作將上臂收至身體夾角約 45°–60°（唔好打開 90° T 字），過頭動作改走肩胛平面 30° 前斜線並先沉肩再推。",
+          "dosageZh": "整合入正式訓練熱身組：10 次 × 2 組"
+        }
+      }
+    },
+    {
+      "id": "rotator_cuff_impingement_overload",
+      "titleZh": "旋轉肌袖（棘上肌／外轉肌）壓低肱骨頭不足＋上斜方肌過度代償",
+      "caseFit": "Case #1A",
+      "reasonZh": "三角肌向上發力時，旋轉肌袖未能同步產生向下向內拉穩肱骨頭嘅力量，加上上斜方肌／提肩胛肌過早聳肩搶工，直接誘發 60°–120° 疼痛弧夾擠。",
+      "highlightStructures": [
+        "supraspinatus",
+        "subacromial_space",
+        "upper_trapezius",
+        "levator_scapulae"
+      ],
+      "clientScriptZh": "「三角肌好大力向上扯起手臂，但入面幫手壓低關節波嘅旋轉肌袖唔夠力，加上上斜方肌一味幫手聳肩，就會令 60 至 120 度中間特別容易夾痛。」",
+      "plan": {
+        "release": {
+          "titleZh": "上斜方肌與提肩胛肌減壓放鬆",
+          "targetZh": "上斜方肌、提肩胛肌",
+          "cueZh": "坐姿一手捉住凳邊固定膊頭向下沉，頭輕輕向對側微前斜 45° 伸展頸側後方，避開用力猛拉頸椎。",
+          "dosageZh": "每側溫和維持 30 秒 × 2–3 組"
+        },
+        "activate": {
+          "titleZh": "0° 夾毛巾外轉 ＋ 側臥／彈力帶低角度外展等長",
+          "targetZh": "棘上肌、棘下肌、小圓肌（建立壓低肱骨頭能力）",
+          "cueZh": "手肘夾一條捲起嘅毛巾喺腰側（製造微小外展去血供），做純水平外轉唔好向後扯手肘；配合輕阻力 30°–45° 無痛區間內輕舉控制。",
+          "dosageZh": "12–15 次 × 3 組（全程無刺痛為準）"
+        },
+        "repattern": {
+          "titleZh": "拇指朝天肩胛平面「空罐變滿罐（Full Can）」舉手重建",
+          "targetZh": "無痛弧舉手節律（避開內旋夾擠）",
+          "cueZh": "雙手拇指永遠朝天（外轉開位），沿身體前斜 30° 線慢慢舉手至無痛高度，感覺膊頭頂鬆弛唔聳起，用腋下前鋸肌托高而非用頸肩扯高。",
+          "dosageZh": "10 次 × 3 組（痛度超過 2/10 即縮細幅度或降負荷）"
+        }
+      }
+    }
+  ],
+  "scoringRules": [
+    {
+      "whenOption": "zone_0_60",
+      "adds": {
+        "rotator_cuff_impingement_overload": 4,
+        "pec_minor_major_tightness": 1
+      }
+    },
+    {
+      "whenOption": "zone_60_120",
+      "adds": {
+        "rotator_cuff_impingement_overload": 4,
+        "pec_minor_major_tightness": 3,
+        "serratus_lower_trap_deficit": 3
+      }
+    },
+    {
+      "whenOption": "zone_150_180_drift",
+      "adds": {
+        "lat_teres_major_tightness": 4,
+        "thoracic_extension_deficit": 3,
+        "posterior_capsule_tightness": 3,
+        "serratus_lower_trap_deficit": 2
+      }
+    },
+    {
+      "whenOption": "loc_anterior",
+      "adds": {
+        "pec_minor_major_tightness": 2,
+        "posterior_capsule_tightness": 2,
+        "rotator_cuff_impingement_overload": 1
+      }
+    },
+    {
+      "whenOption": "loc_lateral",
+      "adds": {
+        "rotator_cuff_impingement_overload": 3,
+        "serratus_lower_trap_deficit": 1
+      }
+    },
+    {
+      "whenOption": "loc_posterior",
+      "adds": {
+        "posterior_capsule_tightness": 3,
+        "lat_teres_major_tightness": 2
+      }
+    },
+    {
+      "whenOption": "loc_neck_trap",
+      "adds": {
+        "rotator_cuff_impingement_overload": 2,
+        "serratus_lower_trap_deficit": 2,
+        "pec_minor_major_tightness": 1
+      }
+    },
+    {
+      "whenOption": "post_pec_release_unresolved",
+      "adds": {
+        "lat_teres_major_tightness": 3,
+        "thoracic_extension_deficit": 3,
+        "posterior_capsule_tightness": 2,
+        "serratus_lower_trap_deficit": 3,
+        "pec_minor_major_tightness": -3
+      }
+    },
+    {
+      "whenOption": "supine_passive_restricted",
+      "adds": {
+        "lat_teres_major_tightness": 4,
+        "thoracic_extension_deficit": 3,
+        "posterior_capsule_tightness": 3
+      }
+    },
+    {
+      "whenOption": "supine_passive_clear_active_drifts",
+      "adds": {
+        "serratus_lower_trap_deficit": 5,
+        "rotator_cuff_impingement_overload": 3
+      }
+    },
+    {
+      "whenOption": "supine_rib_flare_compensation",
+      "adds": {
+        "lat_teres_major_tightness": 3,
+        "thoracic_extension_deficit": 3
+      }
+    },
+    {
+      "whenOption": "wall_slide_rib_flare_or_pull",
+      "adds": {
+        "lat_teres_major_tightness": 4
+      }
+    },
+    {
+      "whenOption": "thoracic_stiff_rounded",
+      "adds": {
+        "thoracic_extension_deficit": 4
+      }
+    },
+    {
+      "whenOption": "pec_anterior_round_shoulder",
+      "adds": {
+        "pec_minor_major_tightness": 4
+      }
+    },
+    {
+      "whenOption": "early_shrug_upper_trap",
+      "adds": {
+        "rotator_cuff_impingement_overload": 3,
+        "serratus_lower_trap_deficit": 3
+      }
+    },
+    {
+      "whenOption": "scapular_assistance_relieves",
+      "adds": {
+        "serratus_lower_trap_deficit": 5
+      }
+    },
+    {
+      "whenOption": "winging_medial_border",
+      "adds": {
+        "serratus_lower_trap_deficit": 4
+      }
+    },
+    {
+      "whenOption": "posterior_tight_cross_body",
+      "adds": {
+        "posterior_capsule_tightness": 4
+      }
+    },
+    {
+      "whenOption": "anterior_humeral_glide",
+      "adds": {
+        "posterior_capsule_tightness": 4,
+        "pec_minor_major_tightness": 1
+      }
+    }
+  ],
+  "whatsappTemplate": {
+    "headerZh": "【KineCoach 舉手過頭肩部評估摘要】",
+    "redFlagHeaderZh": "【KineCoach 安全紅旗轉介紀錄】",
+    "disclaimerZh": "※ 本摘要屬動作篩查與運動教學紀錄，非醫療診斷；如有劇痛或持續不適請諮詢醫生或物理治療師。",
+    "labels": {
+      "caseTypeZh": "評估類型",
+      "angleZh": "受限／疼痛角度",
+      "testSummaryZh": "關鍵測試發現",
+      "topCausesZh": "重點嫌疑根源",
+      "clientCueZh": "學員白話重點",
+      "releaseZh": "① Release 放鬆",
+      "activateZh": "② Activate 啟動",
+      "repatternZh": "③ Re-pattern 動作修正"
+    }
+  }
+}

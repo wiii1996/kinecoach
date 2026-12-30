@@ -1,0 +1,1056 @@
+{
+  "meta": {
+    "movementId": "bench_press",
+    "title": "KineCoach｜臥推肩前痛 3D 評估",
+    "subtitle": "Bench Press Anterior Shoulder Pain (0%–100%) · Flared 90° 前移夾擠 × Tucked 45°–60° 穩定軌跡",
+    "version": "2.0.0",
+    "disclaimer": "⚠️ 非醫療診斷聲明：本工具僅供體適能教練與動作教學作動作篩查（Movement Screening）及肌動學視覺解說，不能取代醫生或物理治療師之臨床診斷與治療。如出現任何紅旗警號或劇痛，請立即停止測試並轉介專業醫療人員。",
+    "referenceSource": "參考：臨床肩胛胸廓穩定力學、肌力與體能（NSCA / Squat University）臥推肩前壓迫評估原則",
+    "defaultPresetId": "bench_flared",
+    "baselinePresetId": "bench_tucked",
+    "faultPresetId": "bench_flared",
+    "baselineHighlights": [
+      "mid_trapezius",
+      "lower_trapezius",
+      "rhomboids",
+      "serratus_anterior",
+      "subscapularis"
+    ],
+    "sliderMin": 0,
+    "sliderMax": 100,
+    "sliderStep": 1,
+    "sliderUnit": "%",
+    "sliderLabelZh": "臥推週期進度",
+    "sliderLabelEn": "Eccentric → Bottom (50%) → Lockout",
+    "sliderTicks": [
+      { "value": 0, "label": "0% 頂端" },
+      { "value": 25, "label": "25%" },
+      { "value": 50, "label": "50% 觸胸底點" },
+      { "value": 75, "label": "75%" },
+      { "value": 100, "label": "100% 鎖定" }
+    ],
+    "sliderBands": [
+      {
+        "from": 0,
+        "to": 30,
+        "labelZh": "0%–30% 頂端出槓與離心起步區",
+        "badgeZh": "離心起步",
+        "tone": "safe"
+      },
+      {
+        "from": 30,
+        "to": 70,
+        "labelZh": "30%–70% 觸胸前移壓力區（前囊／二頭肌腱負荷最高）",
+        "badgeZh": "觸胸壓力區 30%–70%",
+        "tone": "painful"
+      },
+      {
+        "from": 70,
+        "to": 100,
+        "labelZh": "70%–100% 向心推起與頂端鎖定區",
+        "badgeZh": "向心鎖定",
+        "tone": "safe"
+      }
+    ]
+  },
+  "redFlags": {
+    "headlineZh": "安全紅旗篩查（必須先排除）",
+    "instructionZh": "做任何臥推軌跡測試前，先問清楚學員有無以下高風險警號；只要中一項，即刻停做臥推及負重測試，直接轉介。",
+    "items": [
+      {
+        "id": "pec_acute_pop_bruising",
+        "labelZh": "臥推落底或發力時前胸／腋前聽到「啪」聲或出現瘀青凹陷",
+        "detailZh": "離心下放或推起瞬間突然劇痛、腋前胸壁出現局部凹陷或腫脹瘀青，必須排查胸大肌肌腱部分或完全撕裂。"
+      },
+      {
+        "id": "radiating_numbness_tos",
+        "labelZh": "推舉時手臂內側至手指麻痺、針刺或無力感",
+        "detailZh": "胸小肌過度緊繃夾擠胸廓出口（TOS）或頸椎神經根受壓，導致前臂及無名指／尾指放射麻痺。"
+      },
+      {
+        "id": "bench_night_pain",
+        "labelZh": "夜間痛醒或側壓痛側肩膀即抽痛",
+        "detailZh": "靜止休息或瞓覺壓到肩前側都會抽痛，反映急性滑囊炎、二頭肌腱炎或較明顯肩關節結構發炎。"
+      },
+      {
+        "id": "bench_marked_weakness",
+        "labelZh": "空槓或極輕重量亦明顯無力托穩、手肘突然發軟",
+        "detailZh": "並非單純怕痛而減力，而係無力維持槓鈴平衡或突然失控跌槓，需排除旋轉肌袖撕裂或神經傳導障礙。"
+      }
+    ],
+    "referralGuidance": {
+      "titleZh": "觸發安全紅旗｜建議立即轉介物理治療師或醫生",
+      "summaryZh": "學員出現肌腱撕裂風險、神經放射或急性發炎警號，教練現場嚴禁再做大重量臥推、強行拉胸或深壓痛點。",
+      "actionsZh": [
+        "立即停止所有臥推、啞鈴飛鳥及伏地挺身等水平推類測試。",
+        "記錄痛點位置、受傷瞬間動作及重量（可複製以下紀錄交俾治療師參考）。",
+        "建議盡快預約骨科／運動醫學醫生或物理治療師作詳細檢查（如肌肉骨骼超聲波）。"
+      ],
+      "clientScriptZh": "「你呢個症狀出現咗需要高度小心嘅警號（例如有聲響／麻痺／突然發軟無力），為咗保護條筋同關節，今日我哋唔試推槓住，先搵物理治療師或醫生檢查清楚先再訓練。」"
+    }
+  },
+  "layers": [
+    {
+      "id": "prime_movers",
+      "nameZh": "主動發力肌",
+      "nameEn": "Prime Movers",
+      "color": "#ff2d55",
+      "emissive": "#8a0f2e",
+      "descriptionZh": "臥推主要產力肌群，負責水平內收同肩屈曲推起槓鈴"
+    },
+    {
+      "id": "stabilizers",
+      "nameZh": "穩定與協同肌",
+      "nameEn": "Stabilizers",
+      "color": "#00c2ff",
+      "emissive": "#00557a",
+      "descriptionZh": "將肩胛骨牢牢鎖貼臥推凳，同時把肱骨頭置中喺關節窩唔向前頂"
+    },
+    {
+      "id": "tight_restricting",
+      "nameZh": "易緊繃限制肌",
+      "nameEn": "Tight / Restricting",
+      "color": "#ff7b00",
+      "emissive": "#7c3200",
+      "descriptionZh": "過緊或搶工時會將肩胛骨扯向前傾、聳起，迫窄肩前空間"
+    },
+    {
+      "id": "joints_tendons",
+      "nameZh": "關鍵關節・肌腱・韌帶",
+      "nameEn": "Joints / Tendons / Ligaments",
+      "color": "#f4ebd9",
+      "emissive": "#6b5d47",
+      "descriptionZh": "承受槓鈴壓力與關節滑動軌道；最常因前移、手肘過張而磨損或夾痛"
+    }
+  ],
+  "structures": [
+    {
+      "id": "pectoralis_major",
+      "nameZh": "胸大肌",
+      "nameEn": "Pectoralis Major",
+      "layer": "prime_movers",
+      "meshGroup": "pectoralis_major",
+      "relevantAngles": [20, 85],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "臥推核心主動發力肌，負責喺肩胛穩定基礎上產生水平內收同肩內旋推力，喺 30%–70% 觸胸返上階段負荷最大。",
+      "compensationZh": "當肩胛骨無後縮貼凳固定，胸大肌發力起點唔穩，部分張力會轉嫁去鎖骨端同前三角肌，或喺落底過深拉傷胸肩接駁位。",
+      "painSiteZh": "胸骨外側至腋前線肌腹拉緊，或接近肱骨附著點（腋前壁）深層抽痛。",
+      "clientScriptZh": "「胸大肌係臥推個大引擎，但引擎一定要裝喺穩陣嘅底盤（肩胛骨）上面；底盤一鬆，胸肌發力反而會將成個膊頭拉向前。」"
+    },
+    {
+      "id": "anterior_deltoid",
+      "nameZh": "前三角肌",
+      "nameEn": "Anterior Deltoid",
+      "layer": "prime_movers",
+      "meshGroup": "anterior_deltoid",
+      "relevantAngles": [25, 80],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "協助肩屈曲及水平內收，特別喺槓鈴離胸推起初期提供強大前向動力。",
+      "compensationZh": "當手肘打開近 90° 或落槓位置太高（近鎖骨），前三角肌會搶過胸大肌主導發力，並用力將肱骨頭向前上方扯，加劇前囊與二頭肌腱摩擦。",
+      "painSiteZh": "肩關節正前方表層痠痛或發熱疲勞，做完臥推前膊特別腫脹痠痛。",
+      "clientScriptZh": "「手肘開得太闊或者推太高近鎖骨位時，前三角肌會搶哂胸肌啲工嚟做，仲會順手將個關節波拉向前頂。」"
+    },
+    {
+      "id": "serratus_anterior",
+      "nameZh": "前鋸肌",
+      "nameEn": "Serratus Anterior",
+      "layer": "stabilizers",
+      "meshGroup": "serratus_anterior",
+      "relevantAngles": [0, 100],
+      "caseTags": ["bench_tucked", "bench_flared"],
+      "roleZh": "負責把肩胛骨內側緣緊貼胸廓肋骨，喺頂端鎖定前提供可控嘅肩胛穩定，防止翼狀翹起。",
+      "compensationZh": "前鋸肌無力會令肩胛骨離心下放時唔貼背，或推起頂端過度圓肩（Lose Pack），導致槓鈴軌跡左右搖晃唔穩。",
+      "painSiteZh": "肩胛內側緣痠軟，或間接引起肩前側不穩壓迫痛。",
+      "clientScriptZh": "「前鋸肌幫你將肩胛骨吸實喺肋骨上面，唔會落到底就鬆開變形，令你推上去嗰下力量直接傳到去支槓。」"
+    },
+    {
+      "id": "lower_trapezius",
+      "nameZh": "下斜方肌",
+      "nameEn": "Lower Trapezius",
+      "layer": "stabilizers",
+      "meshGroup": "lower_trapezius",
+      "relevantAngles": [20, 85],
+      "caseTags": ["bench_tucked", "bench_flared"],
+      "roleZh": "喺臥推全程拉低肩胛骨（沉肩 Depression）並維持輕微後傾，對抗上斜方肌聳肩及胸小肌前傾拉力。",
+      "compensationZh": "下斜方肌唔發力沉肩時，大重量落底會即時聳肩（Upper Trap 搶工），肩峰隨即壓低並夾住肩前肌腱。",
+      "painSiteZh": "中下背無感無力，反而膊頭前面同頸側越推越緊痛。",
+      "clientScriptZh": "「下斜方肌負責幫你『沉實膊頭』遠離耳仔，一推重就唔會縮起條頸，肩峰頂就會留返足空間唔會夾親。」"
+    },
+    {
+      "id": "mid_trapezius",
+      "nameZh": "中斜方肌",
+      "nameEn": "Middle Trapezius",
+      "layer": "stabilizers",
+      "meshGroup": "mid_trapezius",
+      "relevantAngles": [0, 100],
+      "caseTags": ["bench_tucked", "bench_flared"],
+      "roleZh": "核心肩胛後縮肌（Retractor），喺起槓前同落胸底點將兩塊肩胛骨夾向脊柱並頂實臥推凳。",
+      "compensationZh": "中斜方肌耐力不足時，槓鈴一落到 40%–60% 底點肩胛骨就散開前滑（Protraction），肱骨頭即刻跟住向前頂出。",
+      "painSiteZh": "上背兩邊肩胛之間無力撐住，隨後出現肩關節前深處頂痛。",
+      "clientScriptZh": "「中斜方肌就似幫你『鎖實背後塊底座』頂住張凳；後面鎖得實，胸肌先有穩陣支點發力，個波亦唔會向前走。」"
+    },
+    {
+      "id": "rhomboids",
+      "nameZh": "菱形肌（大／小菱形肌）",
+      "nameEn": "Rhomboids Major & Minor",
+      "layer": "stabilizers",
+      "meshGroup": "rhomboids",
+      "relevantAngles": [15, 80],
+      "caseTags": ["bench_tucked", "bench_flared"],
+      "roleZh": "連接頸胸椎棘突與肩胛骨內側緣，與中斜方肌協力完成肩胛後縮與貼實固定，打造穩固推舉平台。",
+      "compensationZh": "菱形肌乏力或太早放鬆，肩胛骨會喺胸肌與槓鈴重壓下向前溜走並出現下旋前傾。",
+      "painSiteZh": "肩胛內側與脊柱之間易疲勞痠軟。",
+      "clientScriptZh": "「菱形肌同中斜方肌拍住上，幫你由背後拉實兩邊肩胛骨，等條槓壓落嚟時唔好將成個膊頭推散。」"
+    },
+    {
+      "id": "subscapularis",
+      "nameZh": "肩胛下肌",
+      "nameEn": "Subscapularis",
+      "layer": "stabilizers",
+      "meshGroup": "subscapularis",
+      "relevantAngles": [30, 75],
+      "caseTags": ["bench_tucked", "bench_flared"],
+      "roleZh": "旋轉肌袖最前方嘅「前側剎車制」，直接頂住並拉實肱骨頭，阻止佢喺臥推觸胸底點時向前滑離關節窩。",
+      "compensationZh": "肩胛下肌反應慢或長期弱過胸大肌時，每次落底肱骨頭就會毫無剎車地向前撞向前側關節囊同二頭肌長頭腱。",
+      "painSiteZh": "肩前側深處或腋窩前方深層隱痛，臥推底點反彈時最明顯。",
+      "clientScriptZh": "「肩胛下肌就係關節前面塊『防撞氣墊』，專責睇實個波唔好喺落底嗰下向前衝出嚟。」"
+    },
+    {
+      "id": "infraspinatus_teres_minor",
+      "nameZh": "棘下肌／小圓肌（外轉動態煞車）",
+      "nameEn": "Infraspinatus & Teres Minor",
+      "layer": "stabilizers",
+      "meshGroup": "infraspinatus_teres_minor",
+      "relevantAngles": [30, 75],
+      "caseTags": ["bench_tucked", "bench_flared"],
+      "roleZh": "控制臥推落槓時微外轉扭矩（「拗斷條槓」Cue），把關節波扣實中心；但若過緊會變成後側推牆。",
+      "compensationZh": "呢組肌有雙重影響：唔啟動就做唔到收肘 45°–60°（手肘會外飄 90°）；如果佢同後側關節囊一齊過緊僵硬，反而會喺底點將肱骨頭向前擠出（Obligate Anterior Translation）。",
+      "painSiteZh": "肩後側深處緊繃痠痛，並連帶誘發肩正前方頂痛。",
+      "clientScriptZh": "「做臥推時想像雙手輕輕『拗斷支槓』收住手肘，靠嘅就係後面呢組外轉肌幫你鎖實條軌道；但如果後面繃太實唔識放，底點反而會將關節波逼去前面。」"
+    },
+    {
+      "id": "pectoralis_minor",
+      "nameZh": "胸小肌",
+      "nameEn": "Pectoralis Minor",
+      "layer": "tight_restricting",
+      "meshGroup": "pectoralis_minor",
+      "relevantAngles": [30, 80],
+      "caseTags": ["bench_flared"],
+      "roleZh": "連接第 3–5 肋骨與肩胛喙突，正常協助呼吸及穩定，唔應該喺臥推落底時拉扯肩胛前傾。",
+      "compensationZh": "【臥推肩前痛核心元兇】長期圓肩或練胸唔拉筋令胸小肌縮短，瞓平喺臥推凳時膊頭依然「離凳翹起」，落槓到底一迫，肩胛即前傾＋下旋，直接把前側肩峰壓落二頭肌腱及旋轉肌上。",
+      "painSiteZh": "鎖骨外端下方凹位按壓劇痛，臥推觸胸底點時肩前頂部夾痛。",
+      "clientScriptZh": "「如果胸小肌太緊，你瞓平喺凳度膊頭都會自然向前翹起唔貼凳，條槓一落到底，成個肩峰蓋就會直接冚落去壓住前面啲筋。」"
+    },
+    {
+      "id": "levator_scapulae",
+      "nameZh": "提肩胛肌",
+      "nameEn": "Levator Scapulae",
+      "layer": "tight_restricting",
+      "meshGroup": "levator_scapulae",
+      "relevantAngles": [35, 85],
+      "caseTags": ["bench_flared"],
+      "roleZh": "連接頸椎與肩胛上角，純粹向上提拉並令肩胛下旋。",
+      "compensationZh": "臥推發力推重時如果呼吸憋氣帶動縮頸聳肩，提肩胛肌會扯高肩胛並造成下旋，鎖死肩胛後縮與沉肩位置，令前肩壓力倍增。",
+      "painSiteZh": "頸側連接肩胛骨內上角深層緊硬痛，推完大重量條頸梗住。",
+      "clientScriptZh": "「一推重就縮埋條頸發力，提肩胛肌就會搶工將成塊肩胛扯起，即刻破咗你原本沉實穩定嘅姿勢。」"
+    },
+    {
+      "id": "upper_trapezius",
+      "nameZh": "上斜方肌（聳肩代償）",
+      "nameEn": "Upper Trapezius (Shrug Compensation)",
+      "layer": "tight_restricting",
+      "meshGroup": "upper_trapezius",
+      "relevantAngles": [35, 90],
+      "caseTags": ["bench_flared"],
+      "roleZh": "正常僅輕微輔助鎖骨穩定，臥推時應保持放鬆下沉，等中下斜方肌主導後縮與沉肩。",
+      "compensationZh": "大重量力竭或腳蹬（Leg Drive）方向錯變成向頭頂推滑時，上斜方肌會代償聳肩，令肩袖空間變窄兼頸肩繃緊。",
+      "painSiteZh": "頸肩最高點厚實僵硬，用力推槓時感覺膊頭頂住條頸。",
+      "clientScriptZh": "「記住腳蹬係將身體『頂實喺凳面』，唔係將膊頭推向耳仔；一旦上斜方肌聳起，你嘅肩胛穩定就即刻散哂。」"
+    },
+    {
+      "id": "biceps_long_head",
+      "nameZh": "肱二頭肌長頭腱",
+      "nameEn": "Long Head of Biceps Tendon",
+      "layer": "joints_tendons",
+      "meshGroup": "biceps_long_head",
+      "relevantAngles": [30, 75],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "穿過肩前結節間溝連去關節盂頂，喺臥推落底伸展位置承受較大張力並協助壓住肱骨頭。",
+      "compensationZh": "【最常見臥推肩前痛點】當手肘外展 90° 或落底時肱骨頭向前滑移（Anterior Glide），長頭腱會被拉到最緊並不斷喺骨溝入面同前肩峰摩擦，產生一條垂直線嘅刺痛。",
+      "painSiteZh": "肩關節正前方「一條線」精準壓痛，特別喺槓鈴接近觸胸 30%–70% 時最痛。",
+      "clientScriptZh": "「呢條筋正正行經膊頭最前面條骨溝；手肘開太闊加埋落底膊頭向前走，呢條筋就好似條弦扯到盡再俾骨頭磨，所以前面成條抽痛。」"
+    },
+    {
+      "id": "anterior_capsule",
+      "nameZh": "前側關節囊／盂肱韌帶",
+      "nameEn": "Anterior Capsule & Glenohumeral Ligaments",
+      "layer": "joints_tendons",
+      "meshGroup": "anterior_capsule",
+      "relevantAngles": [35, 70],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "包裹肩關節前方嘅韌帶關節囊，係防止肱骨頭向前脫出嘅最後一道被動防線。",
+      "compensationZh": "【Flared 90° 高危受壓結構】當肩胛前傾＋手肘外開 90° 落到胸口甚至低於身側線時，槓鈴重量會直接把肱骨頭推向前側關節囊，長期引致關節前側拉鬆不穩與深層悶痛。",
+      "painSiteZh": "肩關節前側深處悶痛、拉扯感或「關節前面好似就頂出嚟」。",
+      "clientScriptZh": "「前側關節囊係關節前面塊韌帶安全網；落底手肘打開 90 度又沉得太低時，所有重量都逼咗去前面撞呢張安全網。」"
+    },
+    {
+      "id": "ac_joint",
+      "nameZh": "肩峰鎖骨關節（AC Joint）",
+      "nameEn": "Acromioclavicular Joint",
+      "layer": "joints_tendons",
+      "meshGroup": "ac_joint",
+      "relevantAngles": [35, 85],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "連接鎖骨外端與肩峰，喺臥推大重量水平推壓與肩胛前後移動時傳遞壓力。",
+      "compensationZh": "闊握距（Wide Grip）＋手肘外展 90°＋大重量推到頂端或落底過深時，鎖骨同肩峰之間會受到極大壓迫剪力，引起關節頂端發炎。",
+      "painSiteZh": "膊頭最頂端骨粒突出位（一隻手指點得出嘅局部痛點），手橫過胸前亦痛。",
+      "clientScriptZh": "「握得太闊又開手肘推，壓力會直接集中喺膊頭最頂呢粒小關節度夾實；收窄少少握距同埋收手肘 45 至 60 度可以即時減走大半壓力。」"
+    },
+    {
+      "id": "gh_joint",
+      "nameZh": "盂肱關節（GH Joint）",
+      "nameEn": "Glenohumeral Joint",
+      "layer": "joints_tendons",
+      "meshGroup": "gh_joint",
+      "relevantAngles": [0, 100],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "球窩關節主軸，臥推時必須維持肱骨頭穩坐於肩胛關節窩中心，跟隨肩胛平面 45°–60° 順暢滾動與滑動。",
+      "compensationZh": "當手肘打開 90° 或肩胛無後縮，關節窩角度無法面向槓鈴壓力方向，導致關節面承受剪力而非軸向壓力，關節波向前偏離中心。",
+      "painSiteZh": "肩關節核心深處不適、彈響或卡頓感。",
+      "clientScriptZh": "「手肘收返入 45 至 60 度嘅肩胛平面，個波同個碗先會正面對接食力；開到 90 度就變咗側撞，關節波極易滑偏。」"
+    },
+    {
+      "id": "st_joint",
+      "nameZh": "肩胛胸壁關節（ST Joint）",
+      "nameEn": "Scapulothoracic Articulation",
+      "layer": "joints_tendons",
+      "meshGroup": "st_joint",
+      "relevantAngles": [0, 100],
+      "caseTags": ["bench_flared", "bench_tucked"],
+      "roleZh": "臥推時肩胛骨貼實胸廓並處於適度後縮與下抑（Retracted & Depressed），作為上肢推力嘅穩固基座。",
+      "compensationZh": "起槓即失去後縮或推到頂端過度把肩胛推出（Over-protraction），基座失去剛性，每次落底都會把壓力卸去盂肱關節前側。",
+      "painSiteZh": "肩胛底層唔穩或有摩擦聲，隨後誘發前肩關節痛。",
+      "clientScriptZh": "「做臥推時肩胛骨要像地基一樣『後縮＋沉低』頂實張凳，底座唔穩就等於喺沙灘上面發力推重。」"
+    },
+    {
+      "id": "posterior_capsule",
+      "nameZh": "後側關節囊",
+      "nameEn": "Posterior Capsule",
+      "layer": "joints_tendons",
+      "meshGroup": "posterior_capsule",
+      "relevantAngles": [35, 70],
+      "caseTags": ["bench_flared"],
+      "roleZh": "包覆關節後方嘅韌帶囊壁，應具備足夠彈性俾上臂內收或落底時關節保持居中。",
+      "compensationZh": "若後側關節囊過緊（常見於缺乏外轉活動度或長期重訓者），臥推落底時關節後方會像彈弓一樣將肱骨頭「推向前方」，變相加劇前側關節囊與二頭肌腱頂痛。",
+      "painSiteZh": "通常肩後未必痛，但會間接引起肩關節正前方落底頂住痛。",
+      "clientScriptZh": "「後面袋口太緊時，手臂落到底個波無空間喺後面轉動，就會俾後面逼向前頂痛前面。」"
+    },
+    {
+      "id": "subacromial_space",
+      "nameZh": "肩峰下空間／前上夾擠區",
+      "nameEn": "Subacromial Space",
+      "layer": "joints_tendons",
+      "meshGroup": "subacromial_space",
+      "relevantAngles": [35, 75],
+      "caseTags": ["bench_flared"],
+      "roleZh": "肩峰骨蓋與肱骨頭之間嘅滑動隧道，收手肘 45°–60°＋沉肩後縮可維持最大隧道間隙。",
+      "compensationZh": "手肘打開 90°（接近純水平外展）加埋聳肩前傾，會喺臥推底點令大結節迫近肩峰及喙肩弓，夾親棘上肌與滑囊。",
+      "painSiteZh": "肩前外側深層刺痛或落底推起瞬間「夾一下」。",
+      "clientScriptZh": "「原本臥推唔易夾肩峰下，但只要手肘打開 90 度又聳起膊頭，一樣會將骨蓋同上臂骨夾埋一齊痛。」"
+    }
+  ],
+  "presets": [
+    {
+      "id": "bench_flared",
+      "labelZh": "Flared 90°｜外展聳肩夾擠型",
+      "badgeZh": "前移夾擠高危",
+      "summaryZh": "手肘外開近 90°、肩胛散開前傾並輕微聳肩；30%–70% 觸胸底點時肱骨頭明顯向前滑移，直接壓迫前側關節囊、二頭肌長頭腱及 AC 關節。",
+      "defaultAngle": 50,
+      "elbowAbductionDeg": 88,
+      "scapularProtraction": 0.78,
+      "anteriorGlideMm": 8,
+      "shrugElevation": 0.65,
+      "subacromialAlert": true,
+      "anteriorCapsuleAlert": true,
+      "highlightStructures": [
+        "anterior_capsule",
+        "biceps_long_head",
+        "ac_joint",
+        "pectoralis_minor",
+        "anterior_deltoid",
+        "levator_scapulae"
+      ]
+    },
+    {
+      "id": "bench_tucked",
+      "labelZh": "Tucked 45°–60°｜肩胛平面穩定軌跡",
+      "badgeZh": "穩定安全軌跡",
+      "summaryZh": "手肘自然內收至 45°–60° 肩胛平面，中下斜方肌＋菱形肌將肩胛後縮沉實貼凳，肱骨頭穩坐關節窩中心無前移，由胸大肌安全主導發力。",
+      "defaultAngle": 50,
+      "elbowAbductionDeg": 52,
+      "scapularProtraction": -0.68,
+      "anteriorGlideMm": 0,
+      "shrugElevation": 0,
+      "subacromialAlert": false,
+      "anteriorCapsuleAlert": false,
+      "highlightStructures": [
+        "mid_trapezius",
+        "lower_trapezius",
+        "rhomboids",
+        "serratus_anterior",
+        "subscapularis",
+        "pectoralis_major"
+      ]
+    }
+  ],
+  "wizardSteps": [
+    {
+      "id": "step_0",
+      "stepNumber": 0,
+      "titleZh": "Step 0｜安全紅旗篩查",
+      "subtitleZh": "排除胸大肌撕裂、神經壓迫或急性發炎等必須先轉介狀況",
+      "coachingCueZh": "逐項向學員確認以下 4 條問題；若全無異常，按「無以上任何警號，安全繼續」開始臥推力線篩查。",
+      "bindsTo": "redFlags",
+      "syncAngle": 0,
+      "highlightStructures": [],
+      "groups": []
+    },
+    {
+      "id": "step_1",
+      "stepNumber": 1,
+      "titleZh": "Step 1｜臥推軌跡、手肘角度與痛點定位",
+      "subtitleZh": "觀察輕重量或空槓臥推時手肘張開幅度、邊一段最痛及痛點精準位置",
+      "coachingCueZh": "請學員用空槓或輕啞鈴做 3–5 下慢速臥推（上落各 2 秒），由腳尾及側面觀察手肘開合角同肩頭有無向前傾起。",
+      "syncAngle": 50,
+      "highlightStructures": [
+        "anterior_capsule",
+        "biceps_long_head",
+        "ac_joint",
+        "pectoralis_major"
+      ],
+      "groups": [
+        {
+          "id": "bar_path_elbow_angle",
+          "titleZh": "A. 手肘與身體夾角（單選）",
+          "selectionMode": "single",
+          "required": true,
+          "options": [
+            {
+              "id": "elbow_flared_90",
+              "labelZh": "手肘打開近 80°–90°（T 字型推舉／槓落高近上胸鎖骨）",
+              "detailZh": "手肘外飄過闊會令上臂離開肩胛平面，直接放大前側關節囊剪力同肩峰下壓迫。",
+              "syncPreset": "bench_flared",
+              "syncAngle": 50,
+              "highlightStructures": [
+                "anterior_capsule",
+                "biceps_long_head",
+                "ac_joint",
+                "subacromial_space"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "elbow_tucked_45_60",
+              "labelZh": "手肘維持約 45°–60° 肩胛平面（槓微斜落胸骨下緣）",
+              "detailZh": "上臂順應肩胛自然角度，有助保持盂肱關節置中對位。",
+              "syncPreset": "bench_tucked",
+              "syncAngle": 50,
+              "highlightStructures": [
+                "mid_trapezius",
+                "lower_trapezius",
+                "pectoralis_major"
+              ],
+              "isClear": true
+            }
+          ]
+        },
+        {
+          "id": "bench_phase",
+          "titleZh": "B. 最痛或覺得「頂住」嘅臥推階段（單選）",
+          "selectionMode": "single",
+          "required": true,
+          "options": [
+            {
+              "id": "phase_bottom_touch",
+              "labelZh": "50% 觸胸底點／停頓反彈瞬間最痛",
+              "detailZh": "肩伸展去到最大深度，前側關節囊、二頭肌長頭腱同 AC 關節張力達頂峰。",
+              "syncAngle": 50,
+              "highlightStructures": [
+                "anterior_capsule",
+                "biceps_long_head",
+                "ac_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "phase_eccentric_descent",
+              "labelZh": "30% 離心下放中段已經拉扯／唔穩搖晃",
+              "detailZh": "下放控制期肩胛穩定肌失守，肱骨頭邊落邊向前移，二頭肌腱代償煞車。",
+              "syncAngle": 30,
+              "highlightStructures": [
+                "biceps_long_head",
+                "subscapularis",
+                "mid_trapezius"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "phase_lockout_top",
+              "labelZh": "75%–100% 推起尾段鎖定或過度前伸時壓痛",
+              "detailZh": "常見於推到頂時膊頭順勢向前甩出（Lose Pack），或 AC 關節受壓迫。",
+              "syncAngle": 95,
+              "highlightStructures": [
+                "ac_joint",
+                "serratus_anterior",
+                "pectoralis_minor"
+              ],
+              "isClear": false
+            }
+          ]
+        },
+        {
+          "id": "bench_pain_site",
+          "titleZh": "C. 肩前痛點精準位置（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "site_biceps_groove",
+              "labelZh": "肩正前方垂直一條線壓痛（二頭肌溝位置）",
+              "detailZh": "明確指向肱二頭肌長頭腱受摩擦或拉扯。",
+              "highlightStructures": [
+                "biceps_long_head",
+                "anterior_deltoid"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "site_anterior_capsule_deep",
+              "labelZh": "肩前關節深處悶頂痛（感覺個波向前頂出）",
+              "detailZh": "反映前側關節囊受前移剪力撞擊，常見配合肩胛下肌失能或後囊過緊。",
+              "highlightStructures": [
+                "anterior_capsule",
+                "gh_joint",
+                "subscapularis"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "site_ac_joint_top",
+              "labelZh": "膊頭最頂端鎖骨尾骨粒一點痛（AC 關節）",
+              "detailZh": "闊握或底點過深對肩鎖關節造成壓迫。",
+              "highlightStructures": [
+                "ac_joint"
+              ],
+              "isClear": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_2",
+      "stepNumber": 2,
+      "titleZh": "Step 2｜肩胛後縮沉肩與貼凳控制",
+      "subtitleZh": "Scapular Pack & Leg Drive Check：檢查背後底座有冇散開或聳肩",
+      "coachingCueZh": "叫學員瞓凳先做好「向後夾＋向下沉」貼實凳面，跟住用輕重量落底再推起，睇住膊頭有冇離凳前翹或者向耳仔縮上去。",
+      "syncAngle": 50,
+      "highlightStructures": [
+        "mid_trapezius",
+        "lower_trapezius",
+        "rhomboids",
+        "serratus_anterior"
+      ],
+      "groups": [
+        {
+          "id": "scapular_pack_check",
+          "titleZh": "觀察到的肩胛貼凳穩定表現（單選）",
+          "selectionMode": "single",
+          "required": true,
+          "options": [
+            {
+              "id": "scap_loses_retraction_flares",
+              "labelZh": "落底或發力時肩胛散開離凳／膊頭向前滾動（Lost Pack）",
+              "detailZh": "中斜方肌與菱形肌未維持住後縮張力，肩胛骨一前伸，肱骨頭就跟住向前頂出。",
+              "syncPreset": "bench_flared",
+              "syncAngle": 50,
+              "highlightStructures": [
+                "mid_trapezius",
+                "rhomboids",
+                "anterior_capsule",
+                "pectoralis_minor"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "scap_shrugs_on_press",
+              "labelZh": "落底反彈或推起時明顯聳肩、頸肩扯實",
+              "detailZh": "下斜方肌沉肩控制不足，上斜方肌與提肩胛肌搶工並收窄肩峰空間。",
+              "syncPreset": "bench_flared",
+              "syncAngle": 60,
+              "highlightStructures": [
+                "lower_trapezius",
+                "upper_trapezius",
+                "levator_scapulae"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "scap_pack_solid",
+              "labelZh": "全程保持肩胛後縮沉低貼實凳面，無明顯聳肩或前滾",
+              "detailZh": "肩胛胸壁（ST）底座控制穩固。",
+              "syncPreset": "bench_tucked",
+              "syncAngle": 50,
+              "highlightStructures": [
+                "mid_trapezius",
+                "lower_trapezius",
+                "rhomboids"
+              ],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_3",
+      "stepNumber": 3,
+      "titleZh": "Step 3｜胸小肌緊繃與前傾圓肩篩查",
+      "subtitleZh": "Supine Pec Minor / Table Test：瞓平時膊頭係咪自己翹離凳面？",
+      "coachingCueZh": "學員輕鬆仰臥喺長凳（雙手放身旁放鬆，唔好夾背），側面睇肩峰前緣同凳面之間嘅距離，並測 90/90 肩外展內轉角度。",
+      "syncAngle": 55,
+      "highlightStructures": [
+        "pectoralis_minor",
+        "posterior_capsule",
+        "infraspinatus_teres_minor"
+      ],
+      "groups": [
+        {
+          "id": "pec_minor_screen",
+          "titleZh": "胸小肌及內轉活動度篩查結果（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "pec_minor_shoulder_off_bench",
+              "labelZh": "仰臥放鬆時痛側膊頭明顯翹起離凳（>2 指高度），胸小肌壓痛明顯",
+              "detailZh": "胸小肌過緊直接把肩胛骨扯住前傾，臥推一落到底就會將肩峰壓向前方肌腱。",
+              "highlightStructures": [
+                "pectoralis_minor",
+                "st_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "internal_rotation_tight_90_90",
+              "labelZh": "90° 外展測肩內轉明顯受限（<45° 或痛側緊過對側）",
+              "detailZh": "後側關節囊與外轉肌群過緊會逼使肱骨頭喺落底時向前彈出。",
+              "highlightStructures": [
+                "posterior_capsule",
+                "infraspinatus_teres_minor"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "step3_clear",
+              "labelZh": "仰臥雙肩自然平貼凳面，兩側內轉柔韌度對稱",
+              "detailZh": "胸小肌與肩後軟組織張力正常。",
+              "highlightStructures": [],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_4",
+      "stepNumber": 4,
+      "titleZh": "Step 4｜肱二頭肌長頭腱與前側關節囊滑動壓力",
+      "subtitleZh": "Anterior Glide & Speed's Check：確認肱骨頭有冇喺底點向前頂出",
+      "coachingCueZh": "於手肘垂直伸直手掌朝上做輕抗阻前屈（Speed's Test 概念），同時叫學員空手做臥推落底停住，觸診或觀察肩頭前球位有冇向前凸出。",
+      "syncAngle": 50,
+      "highlightStructures": [
+        "biceps_long_head",
+        "anterior_capsule",
+        "subscapularis",
+        "gh_joint"
+      ],
+      "groups": [
+        {
+          "id": "biceps_anterior_glide_check",
+          "titleZh": "前移滑動與長頭腱激惹表現（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "anterior_humeral_glide_bottom",
+              "labelZh": "落到觸胸底點時肱骨頭明顯向前頂出，用手輕托返入去痛楚即減",
+              "detailZh": "陽性前方重新置中反應證明疼痛源於前側關節囊滑動壓力與肩胛下肌穩定不足。",
+              "highlightStructures": [
+                "anterior_capsule",
+                "subscapularis",
+                "gh_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "biceps_tendon_speed_positive",
+              "labelZh": "掌心朝上伸直手臂抗阻前舉時，二頭肌溝位置出現精準扯痛",
+              "detailZh": "陽性 Speed's 徵象顯示肱二頭肌長頭腱處於發炎／過度摩擦狀態。",
+              "highlightStructures": [
+                "biceps_long_head"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "step4_clear",
+              "labelZh": "觸胸底點關節波置中穩定，二頭肌溝抗阻無痛",
+              "detailZh": "肩前穩定與二頭肌腱耐受度正常。",
+              "highlightStructures": [],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_5",
+      "stepNumber": 5,
+      "titleZh": "Step 5｜AC 關節與底點過深伸展測試",
+      "subtitleZh": "Bottom-Position Depth & Cross-Body AC Check：檢查握距、落點高度與肩後伸深度",
+      "coachingCueZh": "輕輕將痛側手臂水平橫掃過胸前對側肩（Cross-Body Adduction），睇 AC 關節頂部有無一點壓痛；並檢查臥推落到底時手肘有冇沉低過身側太多。",
+      "syncAngle": 50,
+      "highlightStructures": [
+        "ac_joint",
+        "anterior_capsule",
+        "pectoralis_major"
+      ],
+      "groups": [
+        {
+          "id": "ac_bottom_depth_check",
+          "titleZh": "AC 關節及底點過伸負荷篩查（可多選）",
+          "selectionMode": "multi",
+          "required": false,
+          "options": [
+            {
+              "id": "ac_joint_point_tenderness",
+              "labelZh": "手臂橫掃過胸前或按壓鎖骨外端關節隙時，肩頂一點局部頂痛（AC 關節陽性）",
+              "detailZh": "闊握與大重量推壓常引致 AC 關節骨端擠壓發炎。",
+              "highlightStructures": [
+                "ac_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "excessive_bottom_extension_below_chest",
+              "labelZh": "手肘沉低過軀幹中線太多（過度肩伸展／胸肌偏薄或拱背不足）",
+              "detailZh": "上臂過分向後跌低會令肱骨頭槓桿式向前頂撞前側關節囊，亦大幅拉扯 AC 關節與二頭肌腱。",
+              "highlightStructures": [
+                "anterior_capsule",
+                "biceps_long_head",
+                "ac_joint"
+              ],
+              "isClear": false
+            },
+            {
+              "id": "step5_clear",
+              "labelZh": "水平內收 AC 關節無一點痛，底點深度控制適當",
+              "detailZh": "AC 關節及底點行程負荷正常。",
+              "highlightStructures": [],
+              "isClear": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rootCauses": [
+    {
+      "id": "flared_90_anterior_impingement",
+      "titleZh": "手肘外展 90° ＋ 肩胛前傾代償（離脫肩胛平面引發前上夾擠）",
+      "caseFit": "Flared 90° 核心機制",
+      "reasonZh": "臥推時手肘張開近 90° 或槓鈴落得太高近鎖骨，會令上臂離開 45°–60° 肩胛平面，同時誘發聳肩與肩胛前傾，使大結節與肩峰前緣夾擊前肩肌腱並放大前向剪力。",
+      "highlightStructures": [
+        "anterior_deltoid",
+        "subacromial_space",
+        "biceps_long_head",
+        "levator_scapulae"
+      ],
+      "clientScriptZh": "「你推嗰陣手肘開到成個『T』字 90 度，個關節唔係正面食力，仲即刻迫窄咗前面條隧道；只要將手肘收返少少去 45 至 60 度『箭嘴型』，肩前壓力即刻減走一大半。」",
+      "plan": {
+        "release": {
+          "titleZh": "降壓前三角肌與提肩胛肌過度張力",
+          "targetZh": "前三角肌、提肩胛肌、上斜方肌",
+          "cueZh": "先用按摩球輕壓肩前肉厚處及頸側肩胛上角 45 秒，配合慢呼氣令兩邊膊頭自然沉低遠離耳仔。",
+          "dosageZh": "每側 45 秒 × 1–2 組（輕度痠鬆感，唔好直接猛壓骨頭痛點）"
+        },
+        "activate": {
+          "titleZh": "彈力帶「拗斷支槓」外轉起動 ＋ 俯臥 Y/T 沉肩控制",
+          "targetZh": "棘下肌／小圓肌、下斜方肌",
+          "cueZh": "雙手比肩略闊拉輕彈力帶做水平內收外轉預張力（想像想將條棒向兩邊拗斷），同時沉肩遠離耳仔。",
+          "dosageZh": "12 次 × 2–3 組（每下頂點維持沉肩外轉 2 秒）"
+        },
+        "repattern": {
+          "titleZh": "修正手肘至 45°–60° 肩胛平面 ＋ 胸骨下緣落點（J-Curve）",
+          "targetZh": "安全臥推軌跡重塑",
+          "cueZh": "用空槓或輕啞鈴練習「先拗斷條槓、收肘 45°–60°」落向胸骨下緣（乳頭下方水平），推起時先向微後方上推返肩關節正上方。",
+          "dosageZh": "熱身慢速 3-1-1 節奏 8 次 × 3 組"
+        }
+      }
+    },
+    {
+      "id": "scapular_retraction_depression_deficit",
+      "titleZh": "中下斜方肌／菱形肌／前鋸肌固定不足（臥推底座散開或聳肩）",
+      "caseFit": "底座不穩失控型",
+      "reasonZh": "起槓或落底重壓時，中斜方肌、菱形肌與下斜方肌未能維持肩胛後縮＋沉肩貼實凳面，導致肩胛骨向外前溜走（Lost Pack）或代償聳肩，令前肩失去穩固發力支點。",
+      "highlightStructures": [
+        "mid_trapezius",
+        "lower_trapezius",
+        "rhomboids",
+        "serratus_anterior"
+      ],
+      "clientScriptZh": "「臥推係由背脊頂住張凳去發力，唔係用膊頭借位；你背後塊底座（中下斜方同菱形肌）推幾下就鬆開，成個膊頭即刻向前甩出嚟頂住痛。」",
+      "plan": {
+        "release": {
+          "titleZh": "放鬆搶工聳肩上斜方肌",
+          "targetZh": "上斜方肌、胸小肌",
+          "cueZh": "坐姿輕緩伸展頸側後方各 30 秒，並釋放胸前拉力，為背後肩胛後縮讓出活動空間。",
+          "dosageZh": "每側 30 秒 × 2 組"
+        },
+        "activate": {
+          "titleZh": "彈力帶面拉（Face Pull）＋ 單臂／雙臂 Band Pull-Apart（沉肩版）",
+          "targetZh": "中斜方肌、下斜方肌、菱形肌、前鋸肌",
+          "cueZh": "拉開彈力帶至鎖骨／胸口線，手肘微彎向下沉肩夾實肩胛骨，想像「將肩胛骨塞入對側褲後袋」。",
+          "dosageZh": "15 次 × 3 組（頂峰夾緊停 2 秒，絕對唔准聳肩）"
+        },
+        "repattern": {
+          "titleZh": "臥推「先夾後沉＋輕 Leg Drive」出槓定位與仰臥啞鈴地板推",
+          "targetZh": "肩胛貼凳固定動力鏈",
+          "cueZh": "未拎槓前先於空位主動後縮沉肩頂實凳面，用腳跟穩定踏地（向下微壓向肩胛方向頂實而非向上滑），推起唔好把膊頭扯離凳面。",
+          "dosageZh": "地板推或輕啞鈴推 8–10 次 × 3 組"
+        }
+      }
+    },
+    {
+      "id": "pec_minor_anterior_tilt_tightness",
+      "titleZh": "胸小肌過緊拉動肩胛前傾（仰臥膊頭離凳壓窄肩前）",
+      "caseFit": "圓肩前傾結構型",
+      "reasonZh": "胸小肌縮短會把肩胛喙突不斷向下向前拉扯，令學員連平瞓喺臥推凳都無法令膊頭貼平，一旦落槓到底便把整個肩峰壓向二頭肌腱與前囊。",
+      "highlightStructures": [
+        "pectoralis_minor",
+        "st_joint",
+        "subacromial_space"
+      ],
+      "clientScriptZh": "「胸小肌太緊就好似前面有條橡筋扯實你個膊頭向前拗，連瞓平張凳膊頭都蹺起咗，一推槓落底個上蓋自然壓死前面啲筋。」",
+      "plan": {
+        "release": {
+          "titleZh": "鎖骨下方胸小肌筋膜球按壓 ＋ 泡沫軸直放胸椎擴胸",
+          "targetZh": "胸小肌、胸大肌鎖骨束",
+          "cueZh": "用按摩球按壓鎖骨外三分之一正下方凹位 45–60 秒配合深長呼氣；接住縱向瞓喺長泡沫軸上面，雙手打開成 W 字利用地心吸力自然展開前胸。",
+          "dosageZh": "按壓每側 45–60 秒；泡沫軸仰臥展開 60–90 秒 × 2 組"
+        },
+        "activate": {
+          "titleZh": "仰臥泡沫軸 W-to-Y 肩胛後傾啟動",
+          "targetZh": "下斜方肌、中斜方肌、前鋸肌",
+          "cueZh": "瞓喺縱向泡沫軸上保持腰貼軸、肋骨收實，手背盡量輕貼地面做慢速滑動，訓練肩胛骨向後貼實擴胸位。",
+          "dosageZh": "10 次 × 2–3 組"
+        },
+        "repattern": {
+          "titleZh": "「胸口迎向槓鈴」微挺胸架＋中性握距啞鈴臥推",
+          "targetZh": "維持胸廓展開與肩胛後傾臥推姿態",
+          "cueZh": "落槓時諗住「用胸骨微微迎上去接住條槓」，保持前胸打開唔縮胸含背；痛期可暫轉對握（Neutral Grip）啞鈴臥推大幅減輕前傾壓力。",
+          "dosageZh": "8–10 次 × 3 組（零刺痛範圍內執行）"
+        }
+      }
+    },
+    {
+      "id": "biceps_anterior_capsule_glide_stress",
+      "titleZh": "肱二頭肌長頭腱＋前側關節囊前移超載（肩胛下肌煞車不足／後囊失衡）",
+      "caseFit": "底點前移核心型",
+      "reasonZh": "落到 30%–70% 觸胸底點時，若肩胛下肌未能拉穩肱骨頭（或後側關節囊過緊逼使關節波向前滑），肱骨頭向前衝擊前側關節囊並過度拉扯摩擦力極高嘅二頭肌長頭腱。",
+      "highlightStructures": [
+        "biceps_long_head",
+        "anterior_capsule",
+        "subscapularis",
+        "posterior_capsule",
+        "gh_joint"
+      ],
+      "clientScriptZh": "「落到底點嗰下，個關節波因為前面肌力唔夠穩（或者後面太緊逼過嚟）而向前滑咗出去，直接撞向前面個關節囊同二頭肌長頭條筋，所以正前方一條線或深處會痛。」",
+      "plan": {
+        "release": {
+          "titleZh": "先鬆緊繃後囊／外轉肌 ＋ 輕柔舒緩二頭肌前腹（避開直接猛壓肌腱痛點）",
+          "targetZh": "後側關節囊、棘下肌／小圓肌、肱二頭肌肌腹",
+          "cueZh": "用網球靠牆放鬆肩胛背後棘下肌 45 秒，並做溫和 Cross-Body Stretch（固定好肩胛骨）恢復內轉後滑空間，減少「逼個波向前」嘅推力。",
+          "dosageZh": "肩後按壓 45 秒；溫和伸展 30 秒 × 2 組（肩前有夾痛即縮細角度）"
+        },
+        "activate": {
+          "titleZh": "肩胛下肌動態置中 ＋ 仰臥壺鈴底朝上（Bottoms-Up）穩定托舉",
+          "targetZh": "肩胛下肌、旋轉肌袖前後力偶",
+          "cueZh": "仰臥屈膝單手倒立握輕壺鈴，保持膊頭緊貼地／凳唔前甩，慢慢做 3 秒慢落至手肘離地少少即推起，迫使深層肌袖自動拉實關節波喺中心。",
+          "dosageZh": "每側 8 次 × 3 組（極輕負荷重控制）"
+        },
+        "repattern": {
+          "titleZh": "暫停式 2 秒觸胸（Paused Bench）或地板臥推（Floor Press）限制過度前移",
+          "targetZh": "底點關節置中減壓控制",
+          "cueZh": "過渡期用地板臥推或於胸口加 1–2 吋海綿墊（Board Press），限制上臂過低向前頂出，同步練習到底點「慢停唔反彈」再穩穩推起。",
+          "dosageZh": "6–8 次 × 3–4 組（主訓練暫時減負荷並嚴控底點反彈）"
+        }
+      }
+    },
+    {
+      "id": "ac_joint_bottom_depth_overload",
+      "titleZh": "AC 關節壓迫＋落底過度伸展負荷（闊握／手肘沉低過身側）",
+      "caseFit": "闊握過深壓迫型",
+      "reasonZh": "握距過闊加上底點手肘沉低過軀幹中線太多，會令鎖骨末端與肩峰承受龐大橫向擠壓剪力（AC 關節炎／骨壓迫），同時令肱骨頭撬向前側關節囊。",
+      "highlightStructures": [
+        "ac_joint",
+        "anterior_capsule",
+        "pectoralis_major"
+      ],
+      "clientScriptZh": "「握得太闊或者落到底時手肘沉得低過背脊太多，會令膊頭最頂粒小關節（AC 關節）死頂食壓，同時將手臂骨撬向前方頂痛。」",
+      "plan": {
+        "release": {
+          "titleZh": "胸大肌外緣與鎖骨下軟組織舒緩（嚴禁直接重壓 AC 骨關節頂痛點）",
+          "targetZh": "胸大肌胸肋束、三角肌前束",
+          "cueZh": "滾壓胸大肌近腋前肉厚處 45 秒減輕過深行程嘅拉扯張力，避免用硬球直接頂壓鎖骨外端突出關節。",
+          "dosageZh": "45 秒 × 2 組"
+        },
+        "activate": {
+          "titleZh": "等長推壓置中（Isometric Press Hold）＋ 胸椎微伸展支撐",
+          "targetZh": "中下斜方肌、前鋸肌（維持胸廓高度）",
+          "cueZh": "學識將胸口微挺起約 2–3 公分（Upper Back Arch 唔係拗腰），減少肩關節需要向後跌深嘅幅度。",
+          "dosageZh": "每組 5–8 秒微挺胸固定 × 5 次"
+        },
+        "repattern": {
+          "titleZh": "收窄握距至 1.2–1.4 倍肩寬 ＋ 改用啞鈴微傾 15° 地板／安全行程推舉",
+          "targetZh": "AC 關節減壓握距與安全底點行程",
+          "cueZh": "先將槓鈴握距收窄 1–2 個指位（確保底點前臂垂直地面而唔向內塌或外八），唔好刻意追求過闊大力落胸；如用啞鈴落至上臂平行軀幹或略高即可推起。",
+          "dosageZh": "8–10 次 × 3 組（AC 頂點痛度控制在 0–1/10）"
+        }
+      }
+    }
+  ],
+  "scoringRules": [
+    {
+      "whenOption": "elbow_flared_90",
+      "adds": {
+        "flared_90_anterior_impingement": 4,
+        "biceps_anterior_capsule_glide_stress": 2,
+        "ac_joint_bottom_depth_overload": 1
+      }
+    },
+    {
+      "whenOption": "phase_bottom_touch",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 2,
+        "flared_90_anterior_impingement": 1,
+        "ac_joint_bottom_depth_overload": 1
+      }
+    },
+    {
+      "whenOption": "phase_eccentric_descent",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 2,
+        "scapular_retraction_depression_deficit": 2
+      }
+    },
+    {
+      "whenOption": "phase_lockout_top",
+      "adds": {
+        "ac_joint_bottom_depth_overload": 2,
+        "pec_minor_anterior_tilt_tightness": 1
+      }
+    },
+    {
+      "whenOption": "site_biceps_groove",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 4,
+        "flared_90_anterior_impingement": 1
+      }
+    },
+    {
+      "whenOption": "site_anterior_capsule_deep",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 3,
+        "flared_90_anterior_impingement": 2
+      }
+    },
+    {
+      "whenOption": "site_ac_joint_top",
+      "adds": {
+        "ac_joint_bottom_depth_overload": 4,
+        "pec_minor_anterior_tilt_tightness": 1
+      }
+    },
+    {
+      "whenOption": "scap_loses_retraction_flares",
+      "adds": {
+        "scapular_retraction_depression_deficit": 4,
+        "flared_90_anterior_impingement": 2,
+        "pec_minor_anterior_tilt_tightness": 1
+      }
+    },
+    {
+      "whenOption": "scap_shrugs_on_press",
+      "adds": {
+        "scapular_retraction_depression_deficit": 4,
+        "flared_90_anterior_impingement": 2
+      }
+    },
+    {
+      "whenOption": "pec_minor_shoulder_off_bench",
+      "adds": {
+        "pec_minor_anterior_tilt_tightness": 5,
+        "flared_90_anterior_impingement": 1
+      }
+    },
+    {
+      "whenOption": "internal_rotation_tight_90_90",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 3,
+        "pec_minor_anterior_tilt_tightness": 2
+      }
+    },
+    {
+      "whenOption": "anterior_humeral_glide_bottom",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 4,
+        "flared_90_anterior_impingement": 1
+      }
+    },
+    {
+      "whenOption": "biceps_tendon_speed_positive",
+      "adds": {
+        "biceps_anterior_capsule_glide_stress": 4
+      }
+    },
+    {
+      "whenOption": "ac_joint_point_tenderness",
+      "adds": {
+        "ac_joint_bottom_depth_overload": 5
+      }
+    },
+    {
+      "whenOption": "excessive_bottom_extension_below_chest",
+      "adds": {
+        "ac_joint_bottom_depth_overload": 3,
+        "biceps_anterior_capsule_glide_stress": 3
+      }
+    }
+  ],
+  "whatsappTemplate": {
+    "headerZh": "【KineCoach 臥推肩前痛評估摘要】",
+    "redFlagHeaderZh": "【KineCoach 臥推安全紅旗轉介紀錄】",
+    "disclaimerZh": "※ 本摘要屬動作篩查與運動教學紀錄，非醫療診斷；如有劇痛或持續不適請諮詢醫生或物理治療師。",
+    "labels": {
+      "caseTypeZh": "軌跡模式",
+      "angleZh": "週期壓力階段",
+      "testSummaryZh": "關鍵測試發現",
+      "topCausesZh": "重點嫌疑根源",
+      "clientCueZh": "學員白話重點",
+      "releaseZh": "① Release 放鬆",
+      "activateZh": "② Activate 啟動",
+      "repatternZh": "③ Re-pattern 動作修正"
+    }
+  }
+}

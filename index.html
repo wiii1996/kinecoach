@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>KineCoach｜肩關節 3D 動作評估</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Header: 1 compact 44px row on mobile, full clinical bar on desktop/iPad -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">KC</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 id="app-title">KineCoach｜舉手過頭肩痛 3D 評估</h1>
+            <span class="version-pill" id="app-version">v2.0.0</span>
+          </div>
+          <p class="brand-subtitle" id="app-subtitle">Overhead Shoulder Flexion (0°–180°) · Case #1A 疼痛弧 × Case #1B 末端前傾受限</p>
+        </div>
+      </div>
+
+      <!-- Movement Switcher -->
+      <nav class="movement-switcher" id="movement-switcher" aria-label="動作評估模式切換">
+        <button type="button" class="movement-btn is-active" data-movement="overhead" aria-pressed="true">
+          <span class="mv-short">舉手過頭</span>
+          <span class="mv-full">舉手過頭肩痛</span>
+        </button>
+        <button type="button" class="movement-btn" data-movement="bench_press" aria-pressed="false">
+          <span class="mv-short">臥推肩前</span>
+          <span class="mv-full">臥推肩前痛</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="disclaimer-pill" title="動作篩查與肌動學教學工具，非醫療診斷">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>非醫療診斷｜動作篩查工具</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-all" aria-label="重置全部">
+          <span aria-hidden="true">↺</span><span class="btn-reset-text"> 重置全部</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-grid">
+      <!-- LEFT / TOP PINNED: 3D Anatomy Viewer + Presets + Slider -->
+      <section class="panel viewer-panel" aria-label="3D 分色解剖檢視器">
+        <!-- Preset Switcher Bar -->
+        <div class="preset-bar" role="tablist" aria-label="個案預設模式">
+          <span class="preset-bar-label">示範個案：</span>
+          <div class="preset-pills" id="preset-pills"></div>
+        </div>
+
+        <!-- Preset Summary Strip (Hidden on mobile <= 767px to preserve 3D viewport) -->
+        <div class="preset-summary" id="preset-summary"></div>
+
+        <!-- 3D WebGL Stage (3 strictly non-overlapping HUD zones) -->
+        <div class="canvas-stage" id="canvas-stage">
+          <div class="canvas-mount" id="scene-container" aria-label="互動 3D 肩關節解剖模型"></div>
+
+          <!-- Floating 3D Callout Pins Overlay -->
+          <div class="hud-labels-layer" id="hud-labels-layer" aria-hidden="false"></div>
+
+          <!-- Zone 1 (Top-Left): Live Telemetry HUD -->
+          <div class="hud-telemetry" id="hud-telemetry">
+            <div class="hud-angle-block">
+              <span class="hud-label" id="hud-angle-label">舉手角度</span>
+              <span class="hud-angle-value" id="hud-angle-value">90°</span>
+            </div>
+            <div class="hud-meta-block">
+              <span class="hud-rhythm" id="hud-rhythm">ST 24° : GH 66°</span>
+              <span class="hud-zone-badge is-painful" id="hud-zone-badge">疼痛弧 60°–120°</span>
+            </div>
+          </div>
+
+          <!-- Zone 2 (Top-Right): Compact Viewport Toggles -->
+          <div class="hud-toggles" id="hud-toggles">
+            <button type="button" class="hud-toggle-pill is-active" id="btn-toggle-silhouette" aria-pressed="true" title="顯示或隱藏人體透視剪影">剪影</button>
+            <button type="button" class="hud-toggle-pill is-active" id="btn-toggle-labels" aria-pressed="true" title="顯示或隱藏 3D 浮動標註">標註</button>
+            <button type="button" class="hud-toggle-pill" id="btn-expand-3d" aria-pressed="false" title="展開或收起 3D 視窗">展開</button>
+          </div>
+
+          <!-- Hover Structure Tooltip (Sits cleanly above camera dock) -->
+          <div class="hud-hover-chip is-hidden" id="hud-hover-chip" role="status"></div>
+
+          <!-- Zone 3 (Bottom-Center Dock): 1-Tap Camera View Presets -->
+          <div class="camera-toolbar" id="camera-toolbar" role="group" aria-label="3D 視角預設">
+            <button type="button" class="cam-pill" data-cam-view="front" aria-pressed="false">前視</button>
+            <button type="button" class="cam-pill" data-cam-view="side" aria-pressed="false">側視</button>
+            <button type="button" class="cam-pill" data-cam-view="back" aria-pressed="false">後視</button>
+            <button type="button" class="cam-pill" data-cam-view="top" aria-pressed="false">俯視</button>
+          </div>
+        </div>
+
+        <!-- Angle / Cycle Slider + Zone Markers + Playback Controls -->
+        <div class="playback-card">
+          <div class="slider-header">
+            <label for="angle-slider" class="slider-label" id="slider-label">
+              過頭屈曲角度 <span class="en-sub">(Overhead Flexion 0°–180°)</span>
+            </label>
+            <div class="slider-readout">
+              <span id="slider-angle-label">90°</span>
+              <span class="drift-indicator is-hidden" id="drift-indicator"></span>
+            </div>
+          </div>
+
+          <div class="slider-track-wrap">
+            <div class="zone-bands" id="zone-bands" aria-hidden="true"></div>
+            <input
+              type="range"
+              id="angle-slider"
+              class="angle-slider"
+              min="0"
+              max="180"
+              step="1"
+              value="90"
+              aria-label="動作進度或角度滑桿"
+            />
+            <div class="slider-ticks" id="slider-ticks" aria-hidden="true"></div>
+          </div>
+
+          <div class="transport-controls">
+            <button type="button" class="btn btn-primary" id="btn-play">
+              <span class="btn-icon" id="play-icon" aria-hidden="true">▶</span>
+              <span id="play-label">自動示範</span>
+            </button>
+            <button type="button" class="btn btn-toggle" id="btn-slowmo" aria-pressed="false">
+              <span aria-hidden="true">🐢</span> 慢鏡 0.35x
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-view">
+              <span aria-hidden="true">⌖</span> 重置視角
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT / BOTTOM SHEET: Unified Tabbed Control Panel (Zero DOM reparenting) -->
+      <section class="panel wizard-panel" data-testid="wizard-panel" aria-label="評估精靈、肌群圖層與結構詳情">
+        <!-- Segmented Sheet Tabs -->
+        <nav class="sheet-tabs" id="sheet-tabs" role="tablist" aria-label="工作區分頁">
+          <button type="button" class="sheet-tab is-active" data-sheet-tab="wizard" role="tab" aria-selected="true">評估精靈</button>
+          <button type="button" class="sheet-tab" data-sheet-tab="layers" role="tab" aria-selected="false">肌群圖層</button>
+          <button type="button" class="sheet-tab" data-sheet-tab="detail" role="tab" aria-selected="false">結構詳情</button>
+        </nav>
+
+        <!-- Independently Scrollable Sheet Content -->
+        <div class="sheet-content" id="sheet-content">
+          <!-- Tab 1: Assessment Wizard -->
+          <div class="sheet-tab-pane is-active" id="tab-wizard" role="tabpanel">
+            <!-- Step Progress Bar (exclusively .step-tab buttons) -->
+            <nav class="wizard-progress" id="wizard-progress" aria-label="評估步驟進度"></nav>
+
+            <!-- Wizard Active Body -->
+            <div class="wizard-body" id="wizard-body">
+              <div class="loading-box" id="loading-box">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>正在載入肌動學知識庫與評估精靈...</p>
+              </div>
+            </div>
+
+            <!-- Wizard Footer Navigation -->
+            <footer class="wizard-footer" id="wizard-footer">
+              <button type="button" class="btn btn-ghost" id="btn-prev-step" disabled>← 上一步</button>
+              <div class="footer-status" id="wizard-footer-status">Step 0 / 5</div>
+              <button type="button" class="btn btn-primary" id="btn-next-step">無紅旗，開始評估 →</button>
+            </footer>
+
+            <!-- Permanent Non-Medical Disclaimer Banner -->
+            <div class="disclaimer-footer" id="disclaimer-footer">
+              ⚠️ 非醫療診斷聲明：本工具僅供體適能教練與動作教學作動作篩查（Movement Screening）及肌動學視覺解說，不能取代醫生或物理治療師之臨床診斷與治療。如出現任何紅旗警號或劇痛，請立即停止測試並轉介專業醫療人員。
+            </div>
+          </div>
+
+          <!-- Tab 2: 4-Color Layer Legend & Clickable Structure Chips -->
+          <div class="sheet-tab-pane" id="tab-layers" role="tabpanel">
+            <div class="layers-card">
+              <div class="layers-header">
+                <h2>四色分色解剖圖層 <span class="en-sub">(點擊開關圖層 / 選取結構)</span></h2>
+                <button type="button" class="btn-link" id="btn-clear-focus">清除高亮</button>
+              </div>
+              <div class="layer-toggles" id="layer-toggles"></div>
+              <div class="structure-chips" id="structure-chips" aria-label="可點擊解剖結構清單"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Structure Detail Card -->
+          <div class="sheet-tab-pane" id="tab-detail" role="tabpanel">
+            <div class="detail-nav-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-back-to-layers">← 返回圖層</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-back-to-wizard">← 返回評估</button>
+            </div>
+            <article class="structure-detail-card" id="structure-detail-card" aria-live="polite">
+              <div class="detail-empty" id="detail-empty">
+                <p class="detail-empty-title">👆 點擊 3D 模型、浮動標註或結構標籤，即睇動作角色同白話解說</p>
+                <p class="detail-empty-sub">支援旋轉縮放查看肩胛骨、旋轉肌袖、胸小肌、背闊肌、大圓肌及前/後關節囊位置。</p>
+              </div>
+              <div class="detail-content is-hidden" id="detail-content">
+                <div class="detail-top">
+                  <div>
+                    <span class="layer-badge" id="detail-layer-badge">穩定與協同肌</span>
+                    <h3 class="detail-title" id="detail-title">前鋸肌 <span class="detail-en">Serratus Anterior</span></h3>
+                  </div>
+                  <span class="angle-range-pill" id="detail-angles">30°–180°</span>
+                </div>
+                <div class="detail-grid">
+                  <div class="detail-row">
+                    <span class="detail-key">動作角色</span>
+                    <p class="detail-val" id="detail-role"></p>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-key">過緊／無力代償</span>
+                    <p class="detail-val" id="detail-comp"></p>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-key">常見痛點位置</span>
+                    <p class="detail-val" id="detail-pain"></p>
+                  </div>
+                </div>
+                <div class="client-script-box">
+                  <span class="script-tag">💬 講俾學員聽（白話版）</span>
+                  <p id="detail-script"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="assertive" aria-hidden="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
