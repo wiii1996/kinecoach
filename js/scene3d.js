@@ -1780,27 +1780,26 @@ export class ShoulderScene3D {
     const glideZ = anteriorGlideMm * 0.0045 * phase;
     this.ghPivot.position.set(-0.23, 0.02, 0.04 + glideZ);
 
-    // 3. Humerus & Forearm exact barbell-tracking kinematics
+    // 3. Humerus & Forearm exact barbell-tracking kinematics (constant elbow hinge plane, zero lockout gimbal flip)
     const abdRad = elbowAbductionDeg * DEG2RAD;
     const postExtZ = isFlared ? -0.11 : -0.06;
     // Bottom touch humeral vector: out to -X by sin(abd), down -Y by cos(abd), slightly behind shoulder line -Z
     _p0.set(-Math.sin(abdRad), -Math.cos(abdRad), postExtZ).normalize();
-    // Top lockout humeral vector: anterior +Z with slight medial convergence (+X)
-    _p1.set(0.14, -0.02, 0.99).normalize();
+    // Top lockout humeral vector: anterior +Z with slight natural abduction along the same tuck plane (~5.7 deg)
+    _p1.set(-0.10 * Math.sin(abdRad), -0.10 * Math.cos(abdRad), 0.995).normalize();
 
     _scratchDir.copy(_p1).lerp(_p0, phase).normalize();
 
-    // Desired forearm vector points anteriorly along +Z into the barbell guide
-    _scratchForearmDir.set(0.08 * (1 - phase * 0.4), 0, 1).normalize();
+    // Forearm points straight anteriorly (+Z) toward the barbell throughout the press
+    _scratchForearmDir.set(0, 0, 1);
 
-    // Build orthonormal right-handed basis for humerusGroup: localY = -humDir, localZ aligned with forearm plane
+    // Build orthonormal right-handed basis using the constant anatomical elbow hinge axis:
+    // localY = -humDir; localX (medial epicondyle) = (cos(abd), -sin(abd), 0), strictly orthogonal to humDir & +Z;
+    // localZ (elbow crease / flexion plane) = localX x localY — zero axial twist or singularity at lockout.
     _scratchY.copy(_scratchDir).negate();
-    _p2.set(0.04, 0.18 * (1 - phase), 1.0).normalize();
-    _scratchZ.copy(_scratchForearmDir).lerp(_p2, (1 - phase) * 0.65);
-    _scratchZ.addScaledVector(_scratchY, -_scratchZ.dot(_scratchY));
-    if (_scratchZ.lengthSq() < 1e-5) _scratchZ.set(0, 1, 0).addScaledVector(_scratchY, -_scratchY.y);
-    _scratchZ.normalize();
-    _scratchX.crossVectors(_scratchY, _scratchZ).normalize();
+    _p2.set(Math.cos(abdRad), -Math.sin(abdRad), 0).normalize();
+    _scratchX.copy(_p2).addScaledVector(_scratchY, -_p2.dot(_scratchY)).normalize();
+    _scratchZ.crossVectors(_scratchX, _scratchY).normalize();
 
     _scratchMat4.makeBasis(_scratchX, _scratchY, _scratchZ);
     _scratchQuat.setFromRotationMatrix(_scratchMat4);
@@ -1809,10 +1808,11 @@ export class ShoulderScene3D {
     this.ghPivot.getWorldQuaternion(_parentQuat);
     this.humerusGroup.quaternion.copy(_parentQuat).invert().multiply(_scratchQuat);
 
-    // Elbow flexion angle ensures forearm aligns cleanly along +Z toward barbell with chest clearance
+    // Elbow flexion keeps forearm strictly along +Z; pronation (PI - abdRad) keeps palm facing feet & thumb medial on bar
     const dotVal = clamp(_scratchDir.dot(_scratchForearmDir), -0.98, 0.998);
     const elbowFlexRad = Math.acos(dotVal);
-    this.forearmGroup.rotation.set(-Math.max(0.06, elbowFlexRad), -0.65 * phase, 0);
+    const forearmPronationRad = Math.PI - abdRad;
+    this.forearmGroup.rotation.set(-Math.max(0.06, elbowFlexRad), forearmPronationRad, 0);
     this.forearmGroup.scale.set(1, 1.46, 1);
 
     // Sync translucent barbell guide to exact hand grip position in world space (always clearing anterior chest >= 0.42)

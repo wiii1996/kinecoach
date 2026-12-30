@@ -1,4 +1,4 @@
-import { ShoulderScene3D } from './scene3d.js';
+import { ShoulderScene3D } from './scene3d.js?v=2.0.1';
 
 const MOVEMENT_URLS = {
   overhead: './data/overhead_shoulder.json',
